@@ -1,0 +1,104 @@
+name: Flutter CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze-and-build:
+    name: Analyze and build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.47.5'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Enable KVM for Android emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run Android E2E smoke test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          avd-name: poststick-api34
+          force-avd-creation: false
+          emulator-boot-timeout: 1200
+          cores: 4
+          ram-size: 4096M
+          heap-size: 512M
+          disk-size: 8G
+          disable-linux-hw-accel: auto
+          emulator-options: >-
+            -no-window -gpu swiftshader_indirect -no-snapshot-save -noaudio
+            -no-boot-anim -camera-back none
+          disable-animations: true
+          script: >-
+            flutter test integration_test/app_test.dart
+            --dart-define="E2E_EMAIL=$E2E_EMAIL"
+            --dart-define="E2E_PASSWORD=$E2E_PASSWORD"
+        env:
+          E2E_EMAIL: ${{ secrets.POST STICK_E2E_EMAIL }}
+          E2E_PASSWORD: ${{ secrets.POST STICK_E2E_PASSWORD }}
+
+      - name: Collect Android diagnostics on failure
+        if: failure()
+        run: |
+          adb devices || true
+          adb shell getprop ro.build.version.sdk || true
+          adb shell getprop sys.boot_completed || true
+
+      - name: Build Web
+        run: |
+          dart run tool/prepare_firebase_web.dart
+          flutter build web --release \
+            --dart-define=FIREBASE_WEB_API_KEY="$FIREBASE_WEB_API_KEY" \
+            --dart-define=FIREBASE_WEB_AUTH_DOMAIN="$FIREBASE_WEB_AUTH_DOMAIN" \
+            --dart-define=FIREBASE_WEB_APP_ID="$FIREBASE_WEB_APP_ID" \
+            --dart-define=FIREBASE_WEB_VAPID_KEY="$FIREBASE_WEB_VAPID_KEY"
+        env:
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
+          FIREBASE_WEB_AUTH_DOMAIN: ${{ secrets.FIREBASE_WEB_AUTH_DOMAIN }}
+          FIREBASE_WEB_APP_ID: ${{ secrets.FIREBASE_WEB_APP_ID }}
+          FIREBASE_WEB_VAPID_KEY: ${{ secrets.FIREBASE_WEB_VAPID_KEY }}
+
+      - name: Build APK
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fressandlove-apk
+          path: build/app/outputs/flutter-apk/app-release.apk

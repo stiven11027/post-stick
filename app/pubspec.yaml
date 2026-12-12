@@ -1,0 +1,26 @@
+name: poststick_app
+description: App móvil de Post Stick.
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  google_sign_in: ^7.2.0
+  cupertino_icons: ^1.0.8
+  image_picker: ^1.2.4
+  firebase_core: ^5.2.0
+  firebase_messaging: ^17.1.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/hero_fresas_crema.jpg

@@ -1,0 +1,51 @@
+name: Web CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint:
+    name: PHP syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Lint PHP files
+        shell: bash
+        run: |
+          find . -type f -name '*.php' -not -path './vendor/*' -print0 \
+            | xargs -0 -n1 php -l
+
+  web-smoke:
+    name: Static web checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Validate required web assets
+        shell: bash
+        run: |
+          test -s assets/img/favicon.svg
+          test -s 404.php
+          grep -q 'ErrorDocument 404 /404.php' .htaccess
+          grep -q 'X-Forwarded-Proto' .htaccess
+          grep -q 'fetchpriority="high"' index.php
+          grep -q 'loading="lazy"' productos.php
+          grep -q 'multipart/form-data' admin/productos.php
+          grep -q 'is_uploaded_file' admin/productos.php
+          grep -q 'is_uploaded_file' api/subir_imagen.php
+          test -s docs/app-image-upload.md

@@ -1,0 +1,25 @@
+# Environment & Credential files
+.env
+.env.local
+
+# Operating System & IDE junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Database backups (never version control dumps)
+backups/*.sql
+
+# Uploaded product images are runtime data when using Render persistent storage.
+storage/uploads/*
+!storage/uploads/.gitkeep
+
+node_modules/
+
+# Artefactos temporales de revisión y herramientas locales.
+tmp/pdfs/
+.playwright-cli/
+
+# Builds locales de Flutter (se distribuyen fuera del repositorio)
+*.apk

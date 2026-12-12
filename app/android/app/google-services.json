@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "128636168719",
+    "project_id": "freove",
+    "storage_bucket": "freove.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:128636168719:android:a92ee4616ad8fed5eb917a",
+        "android_client_info": {
+          "package_name": "com.example.poststick_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHxop1iipjHxxJaeIlSF9ImpWDjwKnboQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
