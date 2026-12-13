@@ -43,7 +43,11 @@ test('la portada no muestra imágenes rotas ni referencias heredadas', async ({ 
   for (const image of await page.locator('img').all()) {
     await image.scrollIntoViewIfNeeded();
   }
-  await page.waitForTimeout(500);
+  await page.waitForFunction(
+    () => Array.from(document.images).every((image) => image.complete && image.naturalWidth > 0),
+    undefined,
+    { timeout: 10000 },
+  );
 
   const audit = await page.locator('img').evaluateAll((images) => ({
     broken: images.filter((image) => !image.complete || image.naturalWidth === 0).length,
