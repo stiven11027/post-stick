@@ -25,3 +25,11 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
 
 ErrorDocument 404 /404.php
 RewriteRule "(^|/)(\.git|backups|config|database|includes)(/|$)" - [F,L]
+
+# Estado vacío: la interfaz pública no muestra contenido. Las APIs y los
+# archivos estáticos quedan disponibles para las pruebas técnicas.
+RewriteCond %{REQUEST_URI} !^/api(?:/|$)
+RewriteCond %{REQUEST_URI} !^/assets(?:/|$)
+RewriteCond %{REQUEST_URI} !^/storage(?:/|$)
+RewriteCond %{REQUEST_URI} !^/empty\.php$
+RewriteRule ^ empty.php [END]

@@ -59,6 +59,7 @@ jobs:
           PGPASSWORD="$DB_PASS" psql -h 127.0.0.1 -U "$DB_USER" -d "$DB_NAME" -f web/database/migration_mejoras.sql
           PGPASSWORD="$DB_PASS" psql -h 127.0.0.1 -U "$DB_USER" -d "$DB_NAME" -f web/database/migration_ventas_locales.sql
           PGPASSWORD="$DB_PASS" psql -h 127.0.0.1 -U "$DB_USER" -d "$DB_NAME" -f web/database/migration_inventario_materias_primas.sql
+          PGPASSWORD="$DB_PASS" psql -h 127.0.0.1 -U "$DB_USER" -d "$DB_NAME" -f web/database/migration_empty_state.sql
       - name: Build and start web container
         run: docker build -t post-stick-ci web && docker run -d --name post-stick-web --network host -e PORT=8080 -e DB_HOST=127.0.0.1 -e DB_USER="$DB_USER" -e DB_PASS="$DB_PASS" -e DB_NAME="$DB_NAME" -e DB_PORT=5432 -e DB_SSLMODE=prefer -e SITE_URL="$BASE_URL" post-stick-ci
       - uses: actions/setup-node@v6

@@ -19,18 +19,14 @@ test('GET /api/health.php responde un diagnóstico JSON', async () => {
   assert.equal(body.ok, true);
   assert.equal(body.usuarios, true);
   assert.equal(body.api_tokens, true);
+  assert.equal(body.datos_vacios, true);
 });
 
-test('GET /api/productos.php expone un catálogo con contrato estable', async () => {
+test('GET /api/productos.php devuelve un catálogo vacío', async () => {
   const { response, body } = await getJson('/api/productos.php');
 
   assert.equal(response.status, 200);
-  assert.ok(Array.isArray(body.productos));
-  if (body.productos.length > 0) {
-    assert.ok(body.productos[0].id);
-    assert.equal(typeof body.productos[0].nombre, 'string');
-    assert.ok(['number', 'string'].includes(typeof body.productos[0].precio));
-  }
+  assert.deepEqual(body.productos, []);
 });
 
 test('POST /api/login.php valida el payload antes de consultar credenciales', async () => {
