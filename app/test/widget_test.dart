@@ -9,15 +9,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:poststick_app/main.dart';
+import 'package:poststick_app/screens/landing_screen.dart';
 
 void main() {
-  testWidgets('la aplicación inicia completamente vacía', (tester) async {
+  testWidgets('la aplicación muestra una tienda demo', (tester) async {
     await tester.pumpWidget(const PostStickApp());
     await tester.pump();
 
     expect(find.byType(MaterialApp), findsOneWidget);
-    expect(find.byType(Text), findsNothing);
-    expect(find.byType(Image), findsNothing);
-    expect(find.byType(AppBar), findsNothing);
+    expect(find.byType(MaterialApp), findsOneWidget);
+    expect(find.byType(LandingScreen), findsOneWidget);
   });
 }

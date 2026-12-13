@@ -28,7 +28,7 @@ services:
       - ./database/migration_mejoras.sql:/docker-entrypoint-initdb.d/10_migration_mejoras.sql:ro
       - ./database/migration_ventas_locales.sql:/docker-entrypoint-initdb.d/20_migration_ventas.sql:ro
       - ./database/migration_inventario_materias_primas.sql:/docker-entrypoint-initdb.d/30_migration_inventario.sql:ro
-      - ./database/migration_empty_state.sql:/docker-entrypoint-initdb.d/40_migration_empty_state.sql:ro
+      - ./database/migration_demo_state.sql:/docker-entrypoint-initdb.d/40_migration_demo_state.sql:ro
 
 volumes:
   postgres_data:

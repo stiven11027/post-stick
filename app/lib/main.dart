@@ -1,25 +1,25 @@
 import 'package:flutter/material.dart';
 
+import 'screens/landing_screen.dart';
+
 void main() {
-  runApp(const EmptyApp());
+  runApp(const PostStickApp());
 }
 
-class EmptyApp extends StatelessWidget {
-  const EmptyApp({super.key});
+class PostStickApp extends StatelessWidget {
+  const PostStickApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: '',
-      home: Scaffold(
-        body: SizedBox.expand(),
+      title: 'Post Stick',
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff2864e6)),
+        scaffoldBackgroundColor: const Color(0xfffffaf7),
       ),
+      home: LandingScreen(onToggleTheme: () {}),
     );
   }
-}
-
-// Mantiene el nombre usado por las pruebas y por integraciones externas.
-class PostStickApp extends EmptyApp {
-  const PostStickApp({super.key});
 }

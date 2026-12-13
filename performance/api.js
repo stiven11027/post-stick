@@ -27,14 +27,14 @@ export default function () {
   check(health, {
     'health status is 200': (response) => response.status === 200,
     'health reports ok': (response) => response.json('ok') === true,
-    'database reports empty': (response) => response.json('datos_vacios') === true,
+    'database reports demo mode': (response) => response.json('demo_activa') === true,
   });
 
   const products = http.get(`${BASE_URL}/api/productos.php`, { tags: { endpoint: 'productos' } });
   check(products, {
     'products status is 200': (response) => response.status === 200,
     'products is an array': (response) => Array.isArray(response.json('productos')),
-    'products are empty': (response) => response.json('productos').length === 0,
+    'products contain demo data': (response) => response.json('productos').length === 3,
   });
   sleep(1);
 }

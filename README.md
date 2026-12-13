@@ -1,12 +1,17 @@
-# Estado vacío
+# Post Stick · tienda virtual demo
 
-Este repositorio conserva la estructura técnica de una aplicación PHP/PostgreSQL y Flutter, pero su estado actual es deliberadamente vacío:
+Este repositorio muestra una tienda virtual de demostración con PHP/PostgreSQL y Flutter. El contenido es ficticio y no incluye usuarios, credenciales, pedidos ni datos personales reales.
 
-- La web pública no renderiza textos, imágenes, menús, formularios ni productos.
-- La aplicación Flutter inicia con una pantalla vacía.
-- La base de datos conserva el esquema, pero se limpia al inicializarse y queda sin registros.
-- La API de catálogo responde `{"productos":[]}`.
-- Las pruebas verifican el estado vacío y la salud técnica del sistema.
+## Qué muestra la demo
+
+- Web y app con una portada de tienda virtual.
+- Catálogo de tres productos ficticios: Demo Mini, Demo Clásico y Demo Especial.
+- Imágenes locales de muestra y precios ilustrativos.
+- API de catálogo conectada a la base demo.
+- Base de datos sin usuarios, tokens ni pedidos.
+- Pruebas API, E2E, Flutter y k6.
+
+No se usan marcas heredadas ni contenido real.
 
 ## Ejecutar la web
 
@@ -17,23 +22,31 @@ copy .env.example .env
 docker compose up --build -d
 ```
 
-La web queda disponible en `http://localhost:8080`. Para usar otro puerto:
+Abre `http://localhost:8080`. Para usar el puerto 8090:
 
-```bash
+```powershell
 $env:WEB_PORT="8090"
 docker compose up --build -d
 ```
 
-Al recrear el volumen de PostgreSQL se ejecutan el esquema, las migraciones y `database/migration_empty_state.sql`, que deja todas las tablas sin datos.
+Al crear el volumen PostgreSQL se cargan el esquema, las migraciones y `database/migration_demo_state.sql`. Este último limpia los datos y crea únicamente los tres productos ficticios de presentación.
 
-## API vacía
+## API
 
 ```bash
 curl http://localhost:8080/api/health.php
 curl http://localhost:8080/api/productos.php
 ```
 
-La respuesta de salud incluye `datos_vacios: true` cuando no hay usuarios, tokens, productos ni pedidos. El catálogo responde con un arreglo vacío.
+La salud incluye `demo_activa: true`. El catálogo devuelve tres productos con nombre `Demo ...`. No hay usuarios ni tokens de demo.
+
+## Ejecutar la app Flutter
+
+Desde `app/`:
+
+```bash
+flutter run -d chrome --web-port 8091 --dart-define=POST_STICK_API_URL=http://localhost:8090/api
+```
 
 ## Pruebas
 
@@ -53,24 +66,14 @@ flutter test
 flutter build web --release
 ```
 
-La prueba E2E confirma que la web y sus rutas públicas no tienen contenido visible. La prueba Flutter confirma que la aplicación no muestra textos, imágenes ni barras de navegación.
-
 ## k6
 
 ```bash
 k6 run -e BASE_URL=http://localhost:8080 performance/api.js
 ```
 
-k6 comprueba que la API responde correctamente, que la base informa un estado vacío y que el catálogo no contiene productos.
+k6 verifica que la API responde, que la base está en modo demo y que el catálogo contiene los tres productos ficticios.
 
 ## GitHub Actions
 
-Cada push a `main` ejecuta:
-
-1. Sintaxis PHP.
-2. Inicialización de PostgreSQL con estado vacío.
-3. Pruebas API.
-4. Pruebas E2E.
-5. Prueba k6.
-
-El flujo está definido en [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+Cada push a `main` ejecuta sintaxis PHP, carga la base demo, pruebas API, E2E y k6. El flujo está en [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
