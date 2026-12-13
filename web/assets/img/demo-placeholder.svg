@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title">
+  <title>Producto de demostración</title>
+  <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#2864e6"/><stop offset="1" stop-color="#82a7ff"/></linearGradient></defs>
+  <rect width="640" height="420" rx="28" fill="url(#g)"/>
+  <circle cx="320" cy="190" r="88" fill="none" stroke="#fff" stroke-width="8" opacity=".9"/>
+  <path d="M278 190h84M320 148v84" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <text x="320" y="330" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="4">DEMO STORE</text>
+</svg>

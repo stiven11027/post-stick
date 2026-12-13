@@ -164,7 +164,7 @@ class _Hero extends StatelessWidget {
                   height: 1.02,
                   letterSpacing: -1.2)),
           const SizedBox(height: 18),
-          Text('Fresas frescas, crema artesanal y toppings elegidos por ti.',
+          Text('Productos de muestra, acabados cuidados y opciones elegidas por ti.',
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   color: dark
                       ? const Color(0xffd8caca)
@@ -212,13 +212,16 @@ class _MenuHeader extends StatelessWidget {
                         color: _LandingScreenState.berry,
                         fontWeight: FontWeight.w600)),
                 const SizedBox(height: 6),
-                Text('Elige tu copa',
+                Text('Elige tu producto',
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                         fontWeight: FontWeight.w600, letterSpacing: -0.5)),
               ])),
           if (wide)
-            const Text('Preparaciones con crema artesanal',
-                style: TextStyle(color: _LandingScreenState.mutedInk)),
+            Text('Productos de demostración',
+                style: TextStyle(
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? Colors.white70
+                        : _LandingScreenState.mutedInk)),
         ],
       ),
     );
@@ -286,7 +289,10 @@ class _ProductCard extends StatelessWidget {
                 ? const Color(0xff241b1d)
                 : Colors.white,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: _LandingScreenState.sand)),
+            border: Border.all(
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? const Color(0xff344158)
+                    : _LandingScreenState.sand)),
         child: Row(children: [
           Container(
               width: 44,
@@ -307,8 +313,11 @@ class _ProductCard extends StatelessWidget {
                     style: const TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 5),
                 Text('${product['tamano'] ?? 'Porción'}',
-                    style: const TextStyle(
-                        color: _LandingScreenState.mutedInk, fontSize: 13)),
+                    style: TextStyle(
+                        color: Theme.of(context).brightness == Brightness.dark
+                            ? Colors.white70
+                            : _LandingScreenState.mutedInk,
+                        fontSize: 13)),
               ])),
           const SizedBox(width: 8),
           Text('${product['precio'] ?? ''} COP',
@@ -331,12 +340,16 @@ class _Footer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(24, 28, 24, 36),
-      color: _LandingScreenState.blush,
+      color: Theme.of(context).brightness == Brightness.dark
+          ? const Color(0xff1b2230)
+          : _LandingScreenState.blush,
       child: Row(children: [
-        const Expanded(
-            child: Text('Un antojo sencillo, bien hecho.',
+        Expanded(
+            child: Text('Una demo sencilla, bien hecha.',
                 style: TextStyle(
-                    color: _LandingScreenState.ink,
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? Colors.white
+                        : _LandingScreenState.ink,
                     fontWeight: FontWeight.w500))),
         TextButton(onPressed: onLogin, child: const Text('Entrar a mi cuenta')),
       ]),

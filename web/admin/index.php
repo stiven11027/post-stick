@@ -42,7 +42,7 @@ try {
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h1 class="display-6 font-heading mb-0">Dashboard de Control 🍓</h1>
+        <h1 class="display-6 font-heading mb-0">Dashboard de Control</h1>
         <p class="text-muted">Resumen en tiempo real de <?= es_master() ? 'todas las tiendas' : 'tu sucursal' ?></p>
     </div>
     <a href="../index.php" class="btn btn-outline-danger rounded-pill">

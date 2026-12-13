@@ -314,7 +314,7 @@ include __DIR__ . '/includes/header.php';
         <!-- RIGHT COLUMN: LIVE SUMMARY SIDEBAR -->
         <div class="col-lg-4">
             <div class="summary-card">
-                <h3 class="summary-title">Resumen de tu Copa 🍓</h3>
+                <h3 class="summary-title">Resumen de tu producto</h3>
                 
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <span class="fw-bold"><?= htmlspecialchars($producto['nombre']) ?> (<?= htmlspecialchars($producto['tamano']) ?>)</span>

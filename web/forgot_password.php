@@ -59,7 +59,7 @@ include __DIR__ . '/includes/header.php';
         <div class="col-md-6 col-lg-5">
             <div class="card border-0 shadow-lg rounded-4 p-4">
                 <div class="text-center mb-4">
-                    <span class="display-4">🍓</span>
+                    <span class="display-4">▦</span>
                     <h2 class="font-heading text-danger">Recuperar contraseña</h2>
                     <p class="text-muted">Actualiza la contraseña de tu cuenta</p>
                 </div>

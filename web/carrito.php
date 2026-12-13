@@ -147,7 +147,7 @@ include __DIR__ . '/includes/header.php';
     <?php if (empty($cart_items)): ?>
         <div class="card border-0 shadow-sm rounded-4 text-center py-5">
             <div class="card-body">
-                <div class="display-1 text-muted mb-3">🍓</div>
+                <div class="display-1 text-muted mb-3">▦</div>
                 <h3 class="font-heading mb-2">Tu carrito está vacío</h3>
                 <p class="text-muted mb-4">¡Aún no has agregado ninguna copa deliciosa a tu pedido!</p>
                 <a href="productos.php" class="btn btn-poststick px-4 py-2">IR AL MENÚ</a>

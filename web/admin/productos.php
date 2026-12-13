@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($es_edicion_limitada && $disponible_desde && $disponible_hasta && $disponible_hasta < $disponible_desde) {
                 $error = 'La fecha final no puede ser anterior a la fecha inicial.';
             }
-            $imagen = 'assets/img/hero_fresas_crema.jpg';
+            $imagen = 'assets/img/demo-placeholder.svg';
             $notice_img = '';
 
             // En edición conservamos la imagen actual si no se selecciona una nueva.
@@ -131,7 +131,7 @@ try {
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h1 class="display-6 font-heading mb-0">Gestión de Productos 🍓</h1>
+        <h1 class="display-6 font-heading mb-0">Gestión de Productos</h1>
         <p class="text-muted">Administra el menú oficial, precios y límites de toppings</p>
     </div>
     <button type="button" class="btn btn-danger rounded-pill" onclick="nuevoProducto()" data-bs-toggle="modal" data-bs-target="#productModal">
@@ -270,7 +270,7 @@ try {
                         </div>
                         <div class="col-md-8">
                             <label class="form-label font-heading">Foto del producto</label>
-                            <input type="hidden" name="imagen" id="product_imagen" value="assets/img/hero_fresas_crema.jpg">
+                            <input type="hidden" name="imagen" id="product_imagen" value="assets/img/demo-placeholder.svg">
                             <input type="file" name="imagen_archivo" id="product_imagen_archivo" class="form-control rounded-3" accept="image/jpeg,image/png,image/webp,image/gif">
                             <div class="form-text">JPG, PNG, WEBP o GIF. Máximo 5 MB. Déjalo vacío para conservar la foto actual.</div>
                         </div>
@@ -318,7 +318,7 @@ function nuevoProducto() {
     document.getElementById('product_max_toppings_clasicos').value = '2';
     document.getElementById('product_max_toppings_especiales').value = '1';
     document.getElementById('product_stock_minimo').value = '5';
-    document.getElementById('product_imagen').value = 'assets/img/hero_fresas_crema.jpg';
+    document.getElementById('product_imagen').value = 'assets/img/demo-placeholder.svg';
     document.getElementById('product_imagen_archivo').value = '';
     document.getElementById('product_activo').checked = true;
     document.getElementById('product_edicion_limitada').checked = false;
@@ -343,7 +343,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 document.getElementById('product_max_toppings_clasicos').value = button.getAttribute('data-max_toppings_clasicos') || '0';
                 document.getElementById('product_max_toppings_especiales').value = button.getAttribute('data-max_toppings_especiales') || '0';
                 document.getElementById('product_stock_minimo').value = button.getAttribute('data-stock_minimo') || '5';
-                document.getElementById('product_imagen').value = button.getAttribute('data-imagen') || 'assets/img/hero_fresas_crema.jpg';
+                document.getElementById('product_imagen').value = button.getAttribute('data-imagen') || 'assets/img/demo-placeholder.svg';
                 document.getElementById('product_imagen_archivo').value = '';
                 document.getElementById('product_activo').checked = (parseInt(button.getAttribute('data-activo')) === 1);
                 document.getElementById('product_edicion_limitada').checked = (parseInt(button.getAttribute('data-edicion-limitada')) === 1);

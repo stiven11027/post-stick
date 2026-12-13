@@ -233,7 +233,7 @@ include __DIR__ . '/includes/header.php';
         <div class="modal-content rounded-4 border-0 shadow-lg">
             <div class="modal-header bg-danger text-white rounded-top-4 p-3">
                 <h5 class="modal-title font-heading text-white mb-0" id="facturaModalLabel">
-                    🍓 Factura / Comprobante N° <?= htmlspecialchars($pedido['numero_pedido']) ?>
+                    Factura / Comprobante N° <?= htmlspecialchars($pedido['numero_pedido']) ?>
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -241,7 +241,7 @@ include __DIR__ . '/includes/header.php';
                 <!-- FACTURA EMBEDDED CONTENT -->
                 <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
                     <div>
-                        <h3 class="font-heading text-danger mb-0">🍓 Post Stick</h3>
+                        <h3 class="font-heading text-danger mb-0">Post Stick</h3>
                         <p class="small text-muted mb-0"><strong>Post Stick S.A.S.</strong> | NIT: 901.542.890-1</p>
                         <p class="small text-muted mb-0">Fusagasugá, Cundinamarca, Colombia | Tel: 000 000 0000</p>
                     </div>

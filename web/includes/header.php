@@ -27,8 +27,8 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#D90429">
-    <title><?= htmlspecialchars(get_config('nombre_tienda', 'Post Stick')) ?> ❤️ - <?= htmlspecialchars(get_config('eslogan', 'Fresas hechas para enamorar')) ?></title>
-    <meta name="description" content="Las mejores fresas con crema artesanales. Personaliza tu copa con tus toppings y salsas favoritas. ¡Haz tu pedido online!">
+    <title><?= htmlspecialchars(get_config('nombre_tienda', 'Post Stick')) ?> · Tienda demo</title>
+    <meta name="description" content="Tienda virtual de demostración con productos ficticios y flujo de compra. ">
     
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="alternate icon" href="assets/img/favicon.svg">
@@ -39,7 +39,7 @@ try {
     <!-- FontAwesome 6 Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <?php if (basename((string)($_SERVER['SCRIPT_NAME'] ?? '')) === 'index.php'): ?>
-        <link rel="preload" as="image" href="<?= htmlspecialchars(imagen_url_publica('assets/img/hero_fresas_crema.jpg')) ?>" fetchpriority="high">
+        <link rel="preload" as="image" href="<?= htmlspecialchars(imagen_url_publica('assets/img/demo-placeholder.svg')) ?>" fetchpriority="high">
     <?php endif; ?>
     <!-- Custom Post Stick Styles -->
     <link href="assets/css/style.css" rel="stylesheet">

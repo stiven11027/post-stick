@@ -28,7 +28,7 @@ $branchScope = $master ? null : (int)($actorRole['sucursal_id'] ?? 0);
 try {
     if ($module === 'productos' && in_array($action, ['guardar', 'editar'], true)) {
         $name=$text('nombre'); $size=$text('tamano'); $price=(float)($body['precio_base']??0); $cost=max(0,(float)($body['costo']??0));
-        $description=$text('descripcion'); $image=$text('imagen','assets/img/hero_fresas_crema.jpg');
+        $description=$text('descripcion'); $image=$text('imagen','assets/img/demo-placeholder.svg');
         $maxSauces=$positive('max_salsas',1); $maxClassic=$positive('max_toppings_clasicos'); $maxSpecial=$positive('max_toppings_especiales'); $stockMin=$positive('stock_minimo',5);
         $limited=$positive('es_edicion_limitada')?1:0; $active=isset($body['activo'])?(int)(bool)$body['activo']:1;
         $from=$text('disponible_desde')?:null; $until=$text('disponible_hasta')?:null;

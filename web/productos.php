@@ -21,7 +21,7 @@ try {
 <div class="container py-5">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-5">
         <div>
-            <h1 class="display-5 font-heading">Menú de fresas</h1>
+            <h1 class="display-5 font-heading">Catálogo demo</h1>
             <p class="text-muted mb-0">Elige una copa y personalízala a tu gusto</p>
         </div>
         <?php if ($search !== ''): ?>

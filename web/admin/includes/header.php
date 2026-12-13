@@ -120,7 +120,7 @@ if (isset($permission_map[$current_page]) && !tiene_permiso($permission_map[$cur
     <div class="admin-sidebar d-flex flex-column flex-shrink-0 p-3" id="adminSidebar" style="width: 260px;">
         <div class="d-flex align-items-center justify-content-between mb-3 px-2">
             <a href="index.php" class="d-flex align-items-center text-white text-decoration-none font-heading fs-4">
-                🍓 <span>POST STICK <?= es_master() ? 'Master' : 'Tienda' ?></span>
+                <span>POST STICK <?= es_master() ? 'Master' : 'Tienda' ?></span>
             </a>
             <button type="button" class="btn btn-sm btn-outline-light d-lg-none" onclick="toggleAdminSidebar(false)" title="Cerrar Menú">
                 <i class="fas fa-times"></i>
@@ -188,7 +188,7 @@ if (isset($permission_map[$current_page]) && !tiene_permiso($permission_map[$cur
                     <button class="btn btn-outline-danger me-3" id="sidebarToggleBtn" onclick="toggleAdminSidebar()" title="Ocultar / Mostrar menú">
                         <i class="fas fa-bars"></i>
                     </button>
-                    <span class="font-heading fs-5 text-danger d-none d-sm-inline">🍓 Post Stick POS</span>
+                    <span class="font-heading fs-5 text-danger d-none d-sm-inline">Post Stick POS</span>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <span class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill font-heading">

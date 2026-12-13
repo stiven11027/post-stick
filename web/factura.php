@@ -238,7 +238,7 @@ $auto_print = isset($_GET['print']) && $_GET['print'] == 1;
 <div class="no-print bg-dark text-white py-3 shadow-sm sticky-top">
     <div class="container d-flex justify-content-between align-items-center">
         <div>
-            <span class="font-heading text-warning me-2">🍓 Factura Post Stick:</span>
+            <span class="font-heading text-warning me-2">Factura Post Stick:</span>
             <strong>#<?= htmlspecialchars($pedido['numero_pedido']) ?></strong>
         </div>
         <div class="d-flex gap-2">
@@ -255,14 +255,14 @@ $auto_print = isset($_GET['print']) && $_GET['print'] == 1;
 
 <div class="container py-2">
     <div class="invoice-card">
-        <div class="watermark">🍓</div>
+        <div class="watermark">PS</div>
 
         <!-- INVOICE HEADER -->
         <div class="invoice-header">
             <div class="row align-items-center">
                 <div class="col-6">
                     <div class="brand-logo font-heading mb-1">
-                        🍓 Post Stick
+                        Post Stick
                     </div>
                     <p class="text-muted small mb-1"><strong>Post Stick S.A.S.</strong> | NIT: 901.542.890-1</p>
                     <p class="text-muted small mb-0">Fusagasugá, Cundinamarca, Colombia | Tel: 000 000 0000</p>
@@ -391,7 +391,7 @@ $auto_print = isset($_GET['print']) && $_GET['print'] == 1;
             <div class="row align-items-center">
                 <div class="col-md-8 text-md-start mb-2 mb-md-0">
                     <p class="small text-muted mb-1">
-                        🍓 <strong>¡Gracias por tu compra en Post Stick!</strong> Conserva este recibo o factura digital como soporte de tu pedido.
+                        <strong>¡Gracias por tu compra en Post Stick!</strong> Conserva este recibo o factura digital como soporte de tu pedido.
                     </p>
                     <p class="small text-muted mb-0">
                         Documento generado electrónicamente. No requiere firma física según regulación vigente.

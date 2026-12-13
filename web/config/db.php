@@ -117,7 +117,7 @@ function imagen_url_publica(?string $imagen): string
 {
     $imagen = trim((string) $imagen);
     $base = sitio_url_publico();
-    $fallback = $base . '/assets/img/hero_fresas_crema.jpg';
+    $fallback = $base . '/assets/img/demo-placeholder.svg';
     if ($imagen === '') return $fallback;
 
     if (preg_match('#^https?://#i', $imagen)) {
@@ -171,7 +171,7 @@ try {
     error_log("DB Connection Error: " . $e->getMessage());
     http_response_code(500);
     die("<div style='font-family:sans-serif; text-align:center; padding:50px;'>
-            <h2 style='color:#d90429;'>🍓 POST STICK - Servicio No Disponible</h2>
+            <h2 style='color:#2864e6;'>POST STICK · Servicio no disponible</h2>
             <p>El servicio no está disponible temporalmente por mantenimiento o conexión.</p>
          </div>");
 }

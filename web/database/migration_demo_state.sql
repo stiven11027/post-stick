@@ -35,9 +35,9 @@ INSERT INTO productos (
     imagen, activo, stock_actual, stock_minimo
 )
 VALUES
-    (1, 1, 'Demo Mini', 'Pequeño', 'Producto ficticio de demostración.', 9000.00, 0.00, 1, 1, 0, 'assets/img/post_mini.png', 1, 10, 1),
-    (2, 1, 'Demo Clásico', 'Mediano', 'Producto ficticio de demostración.', 13000.00, 0.00, 1, 2, 1, 'assets/img/post_medium.png', 1, 10, 1),
-    (3, 1, 'Demo Especial', 'Grande', 'Producto ficticio de demostración.', 18000.00, 0.00, 2, 2, 1, 'assets/img/post_super.png', 1, 10, 1);
+    (1, 1, 'Demo Mini', 'Pequeño', 'Producto ficticio de demostración.', 9000.00, 0.00, 1, 1, 0, NULL, 1, 10, 1),
+    (2, 1, 'Demo Clásico', 'Mediano', 'Producto ficticio de demostración.', 13000.00, 0.00, 1, 2, 1, NULL, 1, 10, 1),
+    (3, 1, 'Demo Especial', 'Grande', 'Producto ficticio de demostración.', 18000.00, 0.00, 2, 2, 1, NULL, 1, 10, 1);
 
 INSERT INTO inventario_sucursal (producto_id, sucursal_id, stock_actual, stock_minimo)
 SELECT id, 1, stock_actual, stock_minimo FROM productos;

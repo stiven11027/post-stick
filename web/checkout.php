@@ -282,7 +282,7 @@ include __DIR__ . '/includes/header.php';
 ?>
 
 <div class="container py-5">
-    <h1 class="display-5 font-heading text-center mb-2">Finalizar Compra 🍓</h1>
+    <h1 class="display-5 font-heading text-center mb-2">Finalizar compra demo</h1>
     <p class="text-center text-muted mb-5">Completa tus datos para procesar el pedido</p>
 
     <?php if ($error): ?>

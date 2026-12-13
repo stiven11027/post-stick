@@ -160,7 +160,7 @@ function resend_order_email(string $email, string $name, string $number, string 
         ? 'Recibimos tu pedido correctamente. Puedes consultar la factura y el seguimiento en estos enlaces:'
         : 'El estado de tu pedido cambió. Consulta el seguimiento actualizado aquí:';
     $html = '<div style="font-family:Arial,sans-serif;color:#351b20;max-width:620px;margin:auto">'
-        . '<h1 style="color:#d71942">🍓 Post Stick</h1>'
+        . '<h1 style="color:#d71942">Post Stick</h1>'
         . '<h2>' . $title . '</h2>'
         . '<p>Hola ' . $safeName . ',</p>'
         . '<p>' . $message . '</p>'
@@ -179,7 +179,7 @@ function resend_replacement_email(string $email, string $name, string $number, s
     $safeNumber = htmlspecialchars($number, ENT_QUOTES, 'UTF-8');
     $safeStatus = htmlspecialchars($status, ENT_QUOTES, 'UTF-8');
     $html = '<div style="font-family:Arial,sans-serif;color:#351b20;max-width:620px;margin:auto">'
-        . '<h1 style="color:#d71942">🍓 Post Stick</h1><h2>Actualización de tu pedido</h2>'
+        . '<h1 style="color:#d71942">Post Stick</h1><h2>Actualización de tu pedido</h2>'
         . '<p>Hola ' . $safeName . ', necesitamos tu respuesta sobre un reemplazo para el pedido <strong>#' . $safeNumber . '</strong>.</p>'
         . '<p><strong>Estado:</strong> ' . $safeStatus . '</p>'
         . '<p><a href="' . htmlspecialchars($tracking, ENT_QUOTES, 'UTF-8') . '" style="background:#d71942;color:#fff;padding:12px 18px;border-radius:24px;text-decoration:none">Revisar pedido</a></p></div>';

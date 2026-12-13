@@ -10,9 +10,10 @@ Este repositorio muestra una tienda virtual de demostración con PHP/PostgreSQL 
 - API de catálogo conectada a la base demo.
 - Inicio de sesión demo para cliente y administrador.
 - Carrito, compra y CRUD de productos funcionando con datos de prueba.
+- Modo claro/oscuro persistente en web y app Flutter, con diseño demo neutro.
 - Pruebas API, E2E, Flutter y k6.
 
-No se usan marcas heredadas ni contenido real.
+No se usan marcas heredadas, imágenes temáticas ni contenido real.
 
 ## Ejecutar la web
 

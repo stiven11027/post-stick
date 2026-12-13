@@ -4,8 +4,8 @@
         <div class="row g-4">
             <div class="col-lg-4">
                 <h3 class="footer-title"><img src="assets/img/favicon.svg" width="24" height="24" alt="" aria-hidden="true"> <?= htmlspecialchars(get_config('nombre_tienda', 'Post Stick')) ?></h3>
-                <p class="text-light opacity-75">"<?= htmlspecialchars(get_config('eslogan', 'Fresas hechas para enamorar ❤️')) ?>"</p>
-                <p class="small text-light opacity-75">Disfruta de la mejor combinación de fresas frescas, crema artesanal suave, salsas deliciosas y los mejores toppings del país.</p>
+                <p class="text-light opacity-75">"<?= htmlspecialchars(get_config('eslogan', 'Experiencia de compra demo')) ?>"</p>
+                <p class="small text-light opacity-75">Explora un catálogo ficticio y prueba el flujo completo de una tienda virtual.</p>
                 <div class="d-flex gap-3 fs-5 mt-3 text-pink">
                     <a href="#" class="text-light opacity-75"><i class="fab fa-instagram"></i></a>
                     <a href="#" class="text-light opacity-75"><i class="fab fa-facebook"></i></a>
@@ -34,7 +34,7 @@
                 <h5 class="text-white mb-3 font-heading">Horarios de Atención</h5>
                 <p class="small text-light opacity-75 mb-2"><i class="far fa-clock me-2"></i> Lunes a Domingo: 11:00 AM - 9:00 PM</p>
                 <div class="mt-3 p-3 rounded-3" style="background: rgba(255,255,255,0.08);">
-                    <small class="text-white fw-bold d-block mb-1">🍓 ¿Tienes un evento especial?</small>
+                    <small class="text-white fw-bold d-block mb-1">▦ ¿Tienes un pedido demo?</small>
                     <small class="text-light opacity-75">Contáctanos para pedidos al por mayor o mesas de postres.</small>
                 </div>
             </div>

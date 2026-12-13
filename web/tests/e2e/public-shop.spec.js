@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('pos_stic_cookie_consent', 'essential_only'));
+  await page.addInitScript(() => {
+    localStorage.setItem('pos_stic_cookie_consent', 'essential_only');
+  });
 });
 
 test('la portada pública muestra la tienda demo', async ({ page }) => {
@@ -13,7 +15,8 @@ test('la portada pública muestra la tienda demo', async ({ page }) => {
   await expect(page.getByText('Demo Mini')).toBeVisible();
   await expect(page.getByText('Demo Clásico')).toBeVisible();
   await expect(page.getByText('Demo Especial')).toBeVisible();
-  await expect(page.locator('img')).toHaveCount(4);
+  await expect(page.locator('.hero-art')).toHaveCount(1);
+  await expect(page.locator('img')).toHaveCount(0);
   await expect(page.locator('form')).toHaveCount(0);
 });
 
@@ -34,18 +37,22 @@ test('la tienda demo no genera desplazamiento horizontal en móvil', async ({ pa
   expect(viewportWidth).toBeLessThanOrEqual(390);
 });
 
-test('la demo no contiene referencias heredadas ni imágenes rotas', async ({ page }) => {
+test('la demo no contiene referencias heredadas ni imágenes de fresas', async ({ page }) => {
   await page.goto('/');
-  for (const image of await page.locator('img').all()) await image.scrollIntoViewIfNeeded();
-  await page.waitForFunction(
-    () => Array.from(document.images).every((image) => image.complete && image.naturalWidth > 0),
-    undefined,
-    { timeout: 10000 },
-  );
-  const broken = await page.locator('img').evaluateAll((images) => images.filter((image) => !image.complete || image.naturalWidth === 0).length);
-  expect(broken).toBe(0);
+  await expect(page.locator('img')).toHaveCount(0);
   await expect(page.locator('form')).toHaveCount(0);
-  await expect(page.locator('body')).not.toContainText(/Fress|Love/i);
+  await expect(page.locator('body')).not.toContainText(/Fress|Love|Fresa|🍓/i);
+});
+
+test('el usuario puede activar y conservar el modo oscuro', async ({ page }) => {
+  await page.goto('/');
+  const themeToggle = page.getByRole('button', { name: 'Activar modo oscuro' });
+  await themeToggle.click();
+  await expect(page.locator('body')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByRole('button', { name: 'Activar modo claro' })).toHaveAttribute('aria-pressed', 'true');
+
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-theme', 'dark');
 });
 
 test('el cliente demo puede iniciar sesión', async ({ page }) => {

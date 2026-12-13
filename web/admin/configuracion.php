@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $configs = [
             'nombre_tienda' => limpiar($_POST['nombre_tienda'] ?? 'Post Stick'),
-            'eslogan' => limpiar($_POST['eslogan'] ?? 'Fresas hechas para enamorar ❤️'),
+            'eslogan' => limpiar($_POST['eslogan'] ?? 'Experiencia de compra demo'),
             'telefono_contacto' => limpiar($_POST['telefono_contacto'] ?? '000 000 0000'),
             'email_contacto' => limpiar($_POST['email_contacto'] ?? 'demo@poststick.local'),
             'direccion_principal' => limpiar($_POST['direccion_principal'] ?? ''),
@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Fetch current values
 $conf = [
     'nombre_tienda' => get_config('nombre_tienda', 'Post Stick'),
-    'eslogan' => get_config('eslogan', 'Fresas hechas para enamorar ❤️'),
+    'eslogan' => get_config('eslogan', 'Experiencia de compra demo'),
     'telefono_contacto' => get_config('telefono_contacto', '000 000 0000'),
     'email_contacto' => get_config('email_contacto', 'demo@poststick.local'),
     'direccion_principal' => get_config('direccion_principal', 'Fusagasugá, Cundinamarca, Colombia'),

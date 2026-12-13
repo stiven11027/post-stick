@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const toast = document.createElement('div');
         toast.className = 'poststick-toast';
-        toast.innerHTML = `<span style="font-size:1.3rem;">🍓</span> <span>${message}</span>`;
+        toast.innerHTML = `<span style="font-size:1.3rem;">▦</span> <span>${message}</span>`;
         document.body.appendChild(toast);
 
         setTimeout(() => {

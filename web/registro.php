@@ -98,7 +98,7 @@ include __DIR__ . '/includes/header.php';
         <div class="col-md-7 col-lg-6">
             <div class="card border-0 shadow-lg rounded-4 p-4">
                 <div class="text-center mb-4">
-                    <span class="display-4">🍓</span>
+                    <span class="display-4">▦</span>
                     <h2 class="font-heading text-danger">Crear Cuenta</h2>
                     <p class="text-muted">Únete a la familia Post Stick y haz tus pedidos más rápido</p>
                 </div>

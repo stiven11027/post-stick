@@ -18,7 +18,7 @@ include __DIR__ . '/includes/header.php';
 .digital-card{background:linear-gradient(135deg,#e94b68,#c91f43);color:#fff;border-radius:28px;box-shadow:0 18px 45px rgba(201,31,67,.25)}.digital-stamp{width:58px;height:58px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:3px solid rgba(255,255,255,.8);background:rgba(255,255,255,.15);font-size:1.1rem}.digital-stamp.active{background:#fff;color:#d9244b}.reward-box{background:#fff5f6;border:1px solid #ffd7df;border-radius:18px}
 </style>
 <main class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="font-heading mb-1">Mi tarjeta de sellos 🍓</h1><p class="text-muted mb-0">Cada compra avanza una posición. Toca un premio desbloqueado para ver tu código.</p></div><a href="perfil.php" class="btn btn-outline-danger rounded-pill">Mi perfil</a></div>
+    <div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="font-heading mb-1">Mi tarjeta de sellos</h1><p class="text-muted mb-0">Cada compra avanza una posición. Toca un premio desbloqueado para ver tu código.</p></div><a href="perfil.php" class="btn btn-outline-danger rounded-pill">Mi perfil</a></div>
     <?php if (!$tarjeta): ?>
         <div class="alert alert-info rounded-4">Todavía no tienes una tarjeta de sellos. Se creará automáticamente al completar tu registro.</div>
     <?php else: $sellos = (int)$tarjeta['sellos']; ?>

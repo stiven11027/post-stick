@@ -71,7 +71,7 @@ $alerts = $pdo->query($alertSql)->fetchAll();
 $closedSql = "SELECT a.*,m.nombre materia_nombre,s.nombre sucursal_nombre FROM inventario_alertas a JOIN materias_primas m ON m.id=a.materia_prima_id JOIN sucursales s ON s.id=a.sucursal_id WHERE a.estado='cerrada'" . ($master ? '' : ' AND a.sucursal_id=' . (int)$branchScope) . ' ORDER BY a.cerrada_en DESC LIMIT 25';
 $closedAlerts = $pdo->query($closedSql)->fetchAll();
 ?>
-<div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="display-6 font-heading mb-0">Materias primas ⚖️</h1><p class="text-muted">Controla fresa y demás insumos en gramos, con alertas por sucursal.</p></div></div>
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="display-6 font-heading mb-0">Materias primas</h1><p class="text-muted">Controla insumos en gramos, con alertas por sucursal.</p></div></div>
 <?php if ($msg): ?><div class="alert alert-success rounded-3"><?= htmlspecialchars($msg) ?></div><?php endif; ?>
 <?php if ($error): ?><div class="alert alert-danger rounded-3"><?= htmlspecialchars($error) ?></div><?php endif; ?>
 <?php if ($master): ?><form method="GET" class="mb-3"><label class="form-label">Sucursal</label><select name="sucursal_id" class="form-select rounded-pill" onchange="this.form.submit()"><?php foreach($branches as $b): ?><option value="<?= (int)$b['id'] ?>" <?= $selectedBranch===(int)$b['id']?'selected':'' ?>><?= htmlspecialchars($b['nombre']) ?></option><?php endforeach; ?></select></form><?php endif; ?>
