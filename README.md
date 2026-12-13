@@ -118,9 +118,9 @@ El flujo de integración público verifica la landing y el acceso al login. El l
 1. valida la sintaxis de todos los PHP;
 2. crea PostgreSQL, aplica esquema y migraciones y levanta el contenedor PHP;
 3. ejecuta API y E2E y publica `playwright-report` como artefacto;
-4. ejecuta el smoke test k6 contra el entorno desplegado.
+4. ejecuta el smoke test k6 contra el contenedor local del job.
 
-El job k6 usa `https://post-stick-dbbq.onrender.com`; si cambia el dominio, actualiza `BASE_URL` en el workflow o conviértelo en una variable de repositorio.
+Para probar un entorno desplegado manualmente, usa `k6 run -e BASE_URL=https://tu-dominio.example performance/api.js`.
 
 ## Seguridad y datos
 

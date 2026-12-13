@@ -80,6 +80,9 @@ jobs:
       - name: Run E2E tests
         working-directory: web
         run: npm run test:e2e
+      - uses: grafana/setup-k6-action@v1
+      - name: Run k6 API smoke test
+        run: k6 run -e BASE_URL="$BASE_URL" performance/api.js
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
@@ -87,12 +90,3 @@ jobs:
           name: playwright-report
           path: web/playwright-report
 
-  k6:
-    name: k6 API smoke
-    needs: api-and-e2e
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: grafana/setup-k6-action@v1
-      - name: Run performance smoke test
-        run: k6 run -e BASE_URL=https://post-stick-dbbq.onrender.com performance/api.js
