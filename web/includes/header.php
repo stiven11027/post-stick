@@ -67,7 +67,7 @@ try {
         <a class="navbar-brand navbar-brand-logo" href="index.php">
             <img src="assets/img/favicon.svg" width="26" height="26" alt="" aria-hidden="true"> <span><?= htmlspecialchars(get_config('nombre_tienda', 'Post Stick')) ?></span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#fresloveNavbar">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#fresloveNavbar" aria-controls="fresloveNavbar" aria-expanded="false" aria-label="Abrir menú de navegación">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -83,7 +83,7 @@ try {
 
             <div class="d-flex align-items-center gap-3">
                 <!-- Search Button -->
-                <button class="btn btn-sm btn-outline-secondary border-0 rounded-circle" data-bs-toggle="modal" data-bs-target="#searchModal" title="Buscar">
+                <button class="btn btn-sm btn-outline-secondary border-0 rounded-circle" data-bs-toggle="modal" data-bs-target="#searchModal" title="Buscar" aria-label="Buscar productos">
                     <i class="fas fa-search fs-5 text-secondary"></i>
                 </button>
 

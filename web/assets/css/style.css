@@ -537,6 +537,10 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 }
 @media (max-width: 575.98px) {
     .container { --bs-gutter-x: 1.25rem; }
+    .row { margin-left: 0; margin-right: 0; }
+    .hero-section .row,
+    #productos .row,
+    #contacto .row { margin-left: 0; margin-right: 0; }
     .top-delivery-banner { font-size: .78rem; }
     .hero-img-container { margin-top: 8px; }
     .hero-img-bg-circle { width: 240px; height: 240px; }

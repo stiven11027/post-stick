@@ -6,5 +6,7 @@ app/build/
 app/.flutter-plugins
 app/.flutter-plugins-dependencies
 app/post-stick-demo.apk
+web/test-results/
+web/playwright-report/
 *.log
 .DS_Store

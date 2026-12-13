@@ -1,0 +1,97 @@
+name: Post Stick CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    name: PHP syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate PHP files
+        shell: bash
+        run: |
+          set -euo pipefail
+          find web -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  api-and-e2e:
+    name: API and E2E
+    needs: php
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: http://127.0.0.1:8080
+      DB_HOST: db
+      DB_USER: post-stick
+      DB_PASS: change-this-local-password
+      DB_NAME: poststick_demo
+      DB_PORT: 5432
+      DB_SSLMODE: prefer
+      SITE_URL: http://127.0.0.1:8080
+    services:
+      db:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: poststick_demo
+          POSTGRES_USER: post-stick
+          POSTGRES_PASSWORD: change-this-local-password
+        options: >-
+          --health-cmd "pg_isready -U post-stick -d poststick_demo"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+        ports:
+          - 5432:5432
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_pgsql
+      - name: Load database schema
+        run: |
+          PGPASSWORD="$DB_PASS" psql -h 127.0.0.1 -U "$DB_USER" -d "$DB_NAME" -f web/database/freslove_pg.sql
+          PGPASSWORD="$DB_PASS" psql -h 127.0.0.1 -U "$DB_USER" -d "$DB_NAME" -f web/database/migration_mejoras.sql
+          PGPASSWORD="$DB_PASS" psql -h 127.0.0.1 -U "$DB_USER" -d "$DB_NAME" -f web/database/migration_ventas_locales.sql
+      - name: Build and start web container
+        run: docker build -t post-stick-ci web && docker run -d --name post-stick-web --network host -e PORT=8080 -e DB_HOST=127.0.0.1 -e DB_USER="$DB_USER" -e DB_PASS="$DB_PASS" -e DB_NAME="$DB_NAME" -e DB_PORT=5432 -e DB_SSLMODE=prefer -e SITE_URL="$BASE_URL" post-stick-ci
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install JavaScript dependencies
+        working-directory: web
+        run: npm ci
+      - name: Install Playwright browser
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+      - name: Wait for API
+        run: timeout 60 bash -c 'until curl --fail "$BASE_URL/api/health.php"; do sleep 2; done'
+      - name: Run API tests
+        working-directory: web
+        run: npm run test:api
+      - name: Run E2E tests
+        working-directory: web
+        run: npm run test:e2e
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: web/playwright-report
+
+  k6:
+    name: k6 API smoke
+    needs: api-and-e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: grafana/setup-k6-action@v1
+      - name: Run performance smoke test
+        run: k6 run -e BASE_URL=https://post-stick-dbbq.onrender.com performance/api.js
