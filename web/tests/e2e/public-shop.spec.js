@@ -36,3 +36,20 @@ test('la portada conserva criterios básicos de usabilidad en móvil', async ({ 
   const viewportWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(viewportWidth).toBeLessThanOrEqual(390);
 });
+
+test('la portada no muestra imágenes rotas ni referencias heredadas', async ({ page }) => {
+  await page.goto('/');
+
+  for (const image of await page.locator('img').all()) {
+    await image.scrollIntoViewIfNeeded();
+  }
+  await page.waitForTimeout(500);
+
+  const audit = await page.locator('img').evaluateAll((images) => ({
+    broken: images.filter((image) => !image.complete || image.naturalWidth === 0).length,
+    wrongHost: images.filter((image) => image.src.includes(':8080/')).length,
+  }));
+  expect(audit.broken).toBe(0);
+  expect(audit.wrongHost).toBe(0);
+  await expect(page.locator('body')).not.toContainText(/Fress|Love/i);
+});
