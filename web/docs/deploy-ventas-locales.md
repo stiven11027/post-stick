@@ -24,5 +24,5 @@ La respuesta debe incluir `"modo_local":true` y `"ok":true`.
 
 ## 3. App
 
-Instala `fressandlove.apk`. Es el mismo APK para todos los roles; los módulos
+Instala `post-stick.apk`. Es el mismo APK para todos los roles; los módulos
 se muestran según la matriz de permisos del usuario y la sucursal asignada.

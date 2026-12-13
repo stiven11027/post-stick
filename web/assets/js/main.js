@@ -1,5 +1,5 @@
 /* ===================================================
-   FRESLOVE - INTERACTIVE JAVASCRIPT ENGINE
+   POST STICK - INTERACTIVE JAVASCRIPT ENGINE
    Topping Limits, Real-time Pricing, Toast Alerts, Cart AJAX
    =================================================== */
 
@@ -7,11 +7,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Helper: Toast notification display
     window.showToast = function (message) {
-        let existingToast = document.querySelector('.freslove-toast');
+        let existingToast = document.querySelector('.poststick-toast');
         if (existingToast) existingToast.remove();
 
         const toast = document.createElement('div');
-        toast.className = 'freslove-toast';
+        toast.className = 'poststick-toast';
         toast.innerHTML = `<span style="font-size:1.3rem;">🍓</span> <span>${message}</span>`;
         document.body.appendChild(toast);
 

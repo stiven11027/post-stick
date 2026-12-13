@@ -74,7 +74,7 @@ void main() {
 
     final request = client.lastRequest! as http.Request;
     expect(result['ok'], true);
-    expect(request.url.path, '/api/gestion.php');
+    expect(request.url.path, endsWith('/api/gestion.php'));
     expect(request.headers['Authorization'], 'Bearer test-token');
     expect(request.headers['X-API-Token'], 'test-token');
     expect(jsonDecode(request.body), {

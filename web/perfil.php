@@ -159,7 +159,7 @@ include __DIR__ . '/includes/header.php';
                         <input type="password" name="password_nueva" class="form-control rounded-3" minlength="8" placeholder="Nueva contraseña (mínimo 8 caracteres)">
                     </div>
 
-                    <button type="submit" class="btn btn-freslove w-100 py-3">GUARDAR CAMBIOS</button>
+                    <button type="submit" class="btn btn-poststick w-100 py-3">GUARDAR CAMBIOS</button>
                 </form>
             </div>
         </div>

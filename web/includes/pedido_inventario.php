@@ -106,7 +106,7 @@ function aplicar_inventario_entrega(PDO $pdo, int $pedidoId, int $actorId): void
             $stamp->execute([(int)$card['id'], $pedidoId, (int)$card['usuario_id'], $actorId]);
             if ($stamp->rowCount() === 1) {
                 $before = (int)$card['sellos'];
-                if ($before >= 10) throw new RuntimeException('La tarjeta ya tiene 10 sellos y requiere redimir la Fress Mini.');
+                if ($before >= 10) throw new RuntimeException('La tarjeta ya tiene 10 sellos y requiere redimir la Post Mini.');
                 $after = $before + 1;
                 $pdo->prepare('UPDATE tarjetas_fidelidad SET sellos=? WHERE id=?')->execute([$after, (int)$card['id']]);
                 $pdo->prepare("INSERT INTO historial_sellos (tarjeta_id,cliente_id,empleado_id,accion,sellos_antes,sellos_despues) VALUES (?,?,?,'agregar_sello',?,?)")

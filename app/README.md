@@ -62,7 +62,7 @@ La prueba E2E requiere un dispositivo o emulador Android conectado. GitHub Actio
 la ejecuta automáticamente en un emulador Android al hacer push a `main`.
 
 Para activar también el recorrido E2E autenticado, configura en GitHub Actions los
-secretos `POST STICK_E2E_EMAIL` y `POST STICK_E2E_PASSWORD`. Si no están definidos,
+secretos `E2E_EMAIL` y `E2E_PASSWORD`. Si no están definidos,
 la acción ejecuta únicamente el smoke test público y nunca usa credenciales del
 repositorio.
 

@@ -1,5 +1,5 @@
 -- ========================================================
--- FRESLOVE Database Schema & Initial Data (Versión PostgreSQL / Render)
+-- Post Stick Database Schema & Initial Data (Versión PostgreSQL / Render)
 -- ========================================================
 
 -- Eliminar tablas existentes si ya fueron creadas (en orden inverso por las llaves foráneas)
@@ -221,24 +221,24 @@ INSERT INTO sucursales (id, nombre, direccion, telefono) VALUES (1, 'Sede Princi
 SELECT setval('sucursales_id_seq', (SELECT MAX(id) FROM sucursales));
 
 INSERT INTO productos (id, categoria_id, nombre, tamano, descripcion, precio_base, max_salsas, max_toppings_clasicos, max_toppings_especiales, incluye_nutella, incluye_kiwi_fresa, incluye_crema_mango, imagen, activo) VALUES
-(1, 1, 'FRESS MINI', '8 oz', '🍓 Crema + Fresas | 🍫 1 Salsa | 🍪 2 Toppings clásicos | 🍬 1 Topping especial', 9000.00, 1, 2, 1, 0, 0, 0, 'assets/img/fress_mini.png', 1),
-(2, 1, 'FRESS MEDIUM', '12 oz', '🍓 Crema + Fresas | 🍫 1 Salsa | 🍪 2 Toppings clásicos | 🍬 2 Toppings especiales | 🍯 Cubierto en Nutella', 13000.00, 1, 2, 2, 1, 0, 0, 'assets/img/fress_medium.png', 1),
+(1, 1, 'POST MINI', '8 oz', '🍓 Crema + Fresas | 🍫 1 Salsa | 🍪 2 Toppings clásicos | 🍬 1 Topping especial', 9000.00, 1, 2, 1, 0, 0, 0, 'assets/img/post_mini.png', 1),
+(2, 1, 'POST MEDIUM', '12 oz', '🍓 Crema + Fresas | 🍫 1 Salsa | 🍪 2 Toppings clásicos | 🍬 2 Toppings especiales | 🍯 Cubierto en Nutella', 13000.00, 1, 2, 2, 1, 0, 0, 'assets/img/post_medium.png', 1),
 (3, 2, 'MANGO CREAM', '12 oz', '🥭 Crema de mango artesanal | 🌺 Salsa de maracuyá', 13000.00, 1, 0, 0, 0, 0, 1, 'assets/img/mango_cream.png', 1),
-(4, 1, 'FRESS SUPER', '14 oz', '🍓 Crema + Fresas | 🍫 2 Salsas | 🍪 3 Toppings clásicos | 🍬 2 Toppings especiales | 🍯 Cubierto en Nutella', 15000.00, 2, 3, 2, 1, 0, 0, 'assets/img/fress_super.png', 1),
-(5, 1, 'FRESS BIG LOVE', '16 oz', '🍓 Crema + Fresas | 🍫 2 Salsas | 🍪 3 Toppings clásicos | 🍬 3 Toppings especiales | 🍯 Cubierto en Nutella | 🥝 Kiwi y Fresa fresca', 18000.00, 2, 3, 3, 1, 1, 0, 'assets/img/fress_big_love.png', 1),
-(6, 1, 'FRESS TRADICIÓN', '12 oz', '🍓 Fresas frescas seleccionadas | 🍦 Crema artesanal | 🍫 1 Salsa a elección', 6000.00, 1, 0, 0, 0, 0, 0, 'assets/img/fress_tradicion.png', 1),
+(4, 1, 'POST SUPER', '14 oz', '🍓 Crema + Fresas | 🍫 2 Salsas | 🍪 3 Toppings clásicos | 🍬 2 Toppings especiales | 🍯 Cubierto en Nutella', 15000.00, 2, 3, 2, 1, 0, 0, 'assets/img/post_super.png', 1),
+(5, 1, 'POST BIG POST', '16 oz', '🍓 Crema + Fresas | 🍫 2 Salsas | 🍪 3 Toppings clásicos | 🍬 3 Toppings especiales | 🍯 Cubierto en Nutella | 🥝 Kiwi y Fresa fresca', 18000.00, 2, 3, 3, 1, 1, 0, 'assets/img/post_big_post.png', 1),
+(6, 1, 'POST TRADICIÓN', '12 oz', '🍓 Fresas frescas seleccionadas | 🍦 Crema artesanal | 🍫 1 Salsa a elección', 6000.00, 1, 0, 0, 0, 0, 0, 'assets/img/post_tradicion.png', 1),
 (7, 1, 'FRESAS CON CHOCOLATE NEGRO', '12 oz', 'Fresas + chocolate negro + 1 topping a elegir', 14000.00, 0, 1, 0, 0, 0, 0, 'assets/img/menu_poststick_1.jpeg', 1),
 (8, 1, 'FRESAS CON CHOCOLATE BLANCO', '12 oz', 'Fresas + chocolate blanco + 1 topping a elegir', 16000.00, 0, 1, 0, 0, 0, 0, 'assets/img/menu_poststick_1.jpeg', 1),
-(9, 1, 'CHOCO CREAM LOVE BOWL', '26 oz', 'Fresas + crema + chocolate derretido + 1 topping a elegir', 23000.00, 0, 1, 0, 0, 0, 0, 'assets/img/menu_poststick_1.jpeg', 1),
+(9, 1, 'CHOCO CREAM POST BOWL', '26 oz', 'Fresas + crema + chocolate derretido + 1 topping a elegir', 23000.00, 0, 1, 0, 0, 0, 0, 'assets/img/menu_poststick_1.jpeg', 1),
 (10, 1, 'MALTEADA', '12 oz', 'Sabor a elegir + crema chantilly + topping + 1 salsa', 12000.00, 1, 1, 0, 0, 0, 0, 'assets/img/menu_poststick_2.jpeg', 1),
 (11, 1, 'OBLEA SENCILLA', 'Porción', 'Oblea con manjar de arequipe', 2000.00, 0, 0, 0, 0, 0, 0, 'assets/img/menu_poststick_2.jpeg', 1),
 (12, 1, 'OBLEA TRADICIÓN', 'Porción', 'Oblea + manjar de arequipe + queso + crema + 1 salsa', 4000.00, 1, 0, 0, 0, 0, 0, 'assets/img/menu_poststick_2.jpeg', 1),
 (13, 1, 'OBLEA ESPECIAL', 'Porción', 'Oblea + manjar + queso + crema + 1 fruta + 1 topping clásico + 1 salsa', 8000.00, 1, 1, 0, 0, 0, 0, 'assets/img/menu_poststick_2.jpeg', 1),
-(14, 1, 'OBLEA GRAN FRESS LOVE', 'Porción', 'Oblea + manjar + queso + crema + 2 frutas + 2 toppings clásicos + 1 salsa', 15000.00, 1, 2, 0, 0, 0, 0, 'assets/img/menu_poststick_2.jpeg', 1),
+(14, 1, 'OBLEA GRAN POST STICK', 'Porción', 'Oblea + manjar + queso + crema + 2 frutas + 2 toppings clásicos + 1 salsa', 15000.00, 1, 2, 0, 0, 0, 0, 'assets/img/menu_poststick_2.jpeg', 1),
 (15, 1, 'JUGO NATURAL EN AGUA', 'Vaso', 'Jugo natural de fruta preparado en agua', 6000.00, 0, 0, 0, 0, 0, 0, 'assets/img/menu_poststick_2.jpeg', 1),
 (16, 1, 'JUGO NATURAL EN LECHE', 'Vaso', 'Jugo natural de fruta preparado en leche', 8000.00, 0, 0, 0, 0, 0, 0, 'assets/img/menu_poststick_2.jpeg', 1),
-(17, 1, 'ENSALADA MINI LOVE', 'Porción', 'Ensalada de frutas con crema, queso y una porción de helado', 16000.00, 0, 0, 0, 0, 0, 0, 'assets/img/menu_poststick_2.jpeg', 1),
-(18, 1, 'ENSALADA MAXI LOVE', 'Porción', 'Ensalada grande de frutas con crema, queso y dos porciones de helado', 20000.00, 0, 0, 0, 0, 0, 0, 'assets/img/menu_poststick_2.jpeg', 1);
+(17, 1, 'ENSALADA MINI POST', 'Porción', 'Ensalada de frutas con crema, queso y una porción de helado', 16000.00, 0, 0, 0, 0, 0, 0, 'assets/img/menu_poststick_2.jpeg', 1),
+(18, 1, 'ENSALADA MAXI POST', 'Porción', 'Ensalada grande de frutas con crema, queso y dos porciones de helado', 20000.00, 0, 0, 0, 0, 0, 0, 'assets/img/menu_poststick_2.jpeg', 1);
 
 SELECT setval('productos_id_seq', (SELECT MAX(id) FROM productos));
 

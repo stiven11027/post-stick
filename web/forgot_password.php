@@ -85,7 +85,7 @@ include __DIR__ . '/includes/header.php';
                         <label class="form-label font-heading">Confirmar contraseña</label>
                         <input type="password" name="password_confirm" class="form-control rounded-3" minlength="6" required>
                     </div>
-                    <button type="submit" class="btn btn-freslove w-100 py-3 mb-3">CAMBIAR CONTRASEÑA</button>
+                    <button type="submit" class="btn btn-poststick w-100 py-3 mb-3">CAMBIAR CONTRASEÑA</button>
                 </form>
                 <div class="text-center"><a href="login.php" class="text-danger fw-bold">Volver a iniciar sesión</a></div>
             </div>

@@ -74,7 +74,7 @@ include __DIR__ . '/includes/header.php';
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="display-5 font-heading mb-0">Mis Pedidos 🛍️</h1>
-        <a href="productos.php" class="btn btn-freslove rounded-pill">NUEVO PEDIDO</a>
+        <a href="productos.php" class="btn btn-poststick rounded-pill">NUEVO PEDIDO</a>
     </div>
 
     <?php foreach ($notifications as $notification): ?>
@@ -89,7 +89,7 @@ include __DIR__ . '/includes/header.php';
                 <div class="display-1 text-muted mb-3">🍓</div>
                 <h3 class="font-heading mb-2">No tienes pedidos realizados</h3>
                 <p class="text-muted mb-4">¡Realiza tu primer pedido y disfruta de las mejores fresas con crema!</p>
-                <a href="productos.php" class="btn btn-freslove px-4 py-2">IR AL MENÚ</a>
+                <a href="productos.php" class="btn btn-poststick px-4 py-2">IR AL MENÚ</a>
             </div>
         </div>
     <?php else: ?>

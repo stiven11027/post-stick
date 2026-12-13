@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $sellosAntes = (int)$card['sellos'];
         $reward = null;
         if ($action === 'agregar_sello') {
-            if ((int)$card['sellos'] >= 10) throw new RuntimeException('La tarjeta ya tiene 10 sellos. Redime la Fress Mini primero.');
+            if ((int)$card['sellos'] >= 10) throw new RuntimeException('La tarjeta ya tiene 10 sellos. Redime la Post Mini primero.');
             $position = (int)$card['sellos'] + 1;
             $pdo->prepare('UPDATE tarjetas_fidelidad SET sellos = sellos + 1 WHERE id = ?')->execute([$card['id']]);
             $sellosDespues = $sellosAntes + 1;
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $pdo->prepare('INSERT INTO historial_sellos (tarjeta_id, cliente_id, empleado_id, accion, sellos_antes, sellos_despues) VALUES (?,?,?,?,?,?)')->execute([$card['id'], $card['usuario_id'], $user['id'], $action, $sellosAntes, $sellosDespues]);
         $pdo->commit();
-        api_json(['ok' => true, 'accion' => $action, 'mensaje' => $action === 'redimir' ? 'Fress Mini redimida; la tarjeta volvió a cero sellos.' : 'Sello agregado.', 'tarjeta' => ['codigo' => $card['codigo'], 'sellos' => $action === 'redimir' ? 0 : (int)$card['sellos'] + 1, 'premios_entregados' => (int)$card['premios_entregados'] + ($action === 'redimir' ? 1 : 0), 'nombre' => $card['nombre'], 'email' => $card['email']], 'premio' => $reward], 200);
+        api_json(['ok' => true, 'accion' => $action, 'mensaje' => $action === 'redimir' ? 'Post Mini redimida; la tarjeta volvió a cero sellos.' : 'Sello agregado.', 'tarjeta' => ['codigo' => $card['codigo'], 'sellos' => $action === 'redimir' ? 0 : (int)$card['sellos'] + 1, 'premios_entregados' => (int)$card['premios_entregados'] + ($action === 'redimir' ? 1 : 0), 'nombre' => $card['nombre'], 'email' => $card['email']], 'premio' => $reward], 200);
     } catch (Throwable $e) {
         if ($pdo->inTransaction()) $pdo->rollBack();
         if (get_class($e) === RuntimeException::class) api_json(['error' => $e->getMessage()], 422);

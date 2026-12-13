@@ -98,9 +98,9 @@ $auto_print = isset($_GET['print']) && $_GET['print'] == 1;
 
     <style>
         :root {
-            --freslove-red: #d90429;
-            --freslove-dark: #2b2d42;
-            --freslove-light-bg: #fff0f3;
+            --poststick-red: #d90429;
+            --poststick-dark: #2b2d42;
+            --poststick-light-bg: #fff0f3;
         }
 
         body {
@@ -134,14 +134,14 @@ $auto_print = isset($_GET['print']) && $_GET['print'] == 1;
 
         .brand-logo {
             font-size: 2.2rem;
-            color: var(--freslove-red);
+            color: var(--poststick-red);
             font-weight: 800;
             line-height: 1;
         }
 
         .invoice-badge {
             background-color: #fff0f3;
-            color: var(--freslove-red);
+            color: var(--poststick-red);
             padding: 8px 16px;
             border-radius: 50px;
             font-size: 0.95rem;
@@ -182,8 +182,8 @@ $auto_print = isset($_GET['print']) && $_GET['print'] == 1;
 
         .totals-grand-total {
             font-size: 1.3rem;
-            color: var(--freslove-red);
-            border-top: 2px solid var(--freslove-red);
+            color: var(--poststick-red);
+            border-top: 2px solid var(--poststick-red);
             padding-top: 8px;
         }
 

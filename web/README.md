@@ -63,7 +63,7 @@ post-stick/
 │   └── db.php              # Conexión PDO; lee las variables del entorno
 ├── .env.example            # Plantilla sin secretos
 ├── database/
-│   └── freslove.sql        # Esquema + datos semilla
+│   └── poststick.sql        # Esquema + datos semilla
 ├── includes/
 │   ├── header.php
 │   └── footer.php
@@ -102,7 +102,7 @@ post-stick/
    ```
 
 2. **Crear el esquema PostgreSQL**:
-   - `database/freslove.sql` es un dump para MySQL/MariaDB y no se puede importar directamente en PostgreSQL.
+   - `database/poststick.sql` es un dump para MySQL/MariaDB y no se puede importar directamente en PostgreSQL.
    - Migra el esquema y los datos a PostgreSQL antes de iniciar la aplicación.
 
 3. **Configurar la conexión a BD**:
@@ -122,7 +122,7 @@ post-stick/
    ```
 
 6. **Aplicar mejoras sobre una base ya creada**:
-   - Ejecuta `database/migration_mejoras.sql` después de importar `database/freslove_pg.sql`.
+   - Ejecuta `database/migration_mejoras.sql` después de importar `database/poststick_pg.sql`.
    - Después ejecuta `database/migration_inventario_materias_primas.sql` para crear materias primas, recetas, movimientos y alertas por sucursal.
    - Esta migración agrega mesas, tarjetas de sellos, notificaciones y productos de edición limitada sin borrar los datos existentes.
    - También crea el rol `Empleado` con acceso limitado a ventas, mesas, pedidos y clientes.
@@ -178,7 +178,7 @@ Desde el panel de administración → **Configuración** se pueden ajustar en ti
 
 - Ejecuta también `database/migration_inventario_materias_primas.sql`. Después entra a **Recetas de inventario** y registra los gramos de fresa por producto y por cada salsa, topping o adición.
 - El descuento de inventario se realiza cuando el pedido pasa a **Entregado**. El POS usa la misma regla y no descuenta dos veces.
-- Para enviar correos a clientes desde Resend, verifica el dominio y configura en Render `RESEND_API_KEY` y `MAIL_FROM` con un remitente de ese dominio, por ejemplo `Post Stick <pedidos@fressandlove.com>`. Mientras el dominio no esté verificado, Resend solo permite enviar al correo propietario de la cuenta de prueba.
+- Para enviar correos a clientes desde Resend, verifica el dominio y configura en Render `RESEND_API_KEY` y `MAIL_FROM` con un remitente de ese dominio, por ejemplo `Post Stick <pedidos@post-stick.example>`. Mientras el dominio no esté verificado, Resend solo permite enviar al correo propietario de la cuenta de prueba.
 
 ---
 
@@ -196,7 +196,7 @@ Las tablas principales del sistema son:
 - `configuracion` — Parámetros globales clave-valor.
 - `pagos` — Registro de transacciones de pago.
 
-El script completo (con `DROP TABLE IF EXISTS` para re-importar) está en `database/freslove.sql`.
+El script completo (con `DROP TABLE IF EXISTS` para re-importar) está en `database/poststick.sql`.
 
 ---
 

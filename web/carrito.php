@@ -150,7 +150,7 @@ include __DIR__ . '/includes/header.php';
                 <div class="display-1 text-muted mb-3">🍓</div>
                 <h3 class="font-heading mb-2">Tu carrito está vacío</h3>
                 <p class="text-muted mb-4">¡Aún no has agregado ninguna copa deliciosa a tu pedido!</p>
-                <a href="productos.php" class="btn btn-freslove px-4 py-2">IR AL MENÚ</a>
+                <a href="productos.php" class="btn btn-poststick px-4 py-2">IR AL MENÚ</a>
             </div>
         </div>
     <?php else: ?>
@@ -235,7 +235,7 @@ include __DIR__ . '/includes/header.php';
                 </div>
 
                 <div class="mt-4 text-start">
-                    <a href="productos.php" class="btn btn-freslove-outline">
+                    <a href="productos.php" class="btn btn-poststick-outline">
                         <i class="fas fa-arrow-left me-2"></i> Seguir Comprando
                     </a>
                 </div>
@@ -284,7 +284,7 @@ include __DIR__ . '/includes/header.php';
                         </div>
                     </div>
 
-                    <a id="btn-proceed-checkout" href="checkout.php?tipo=domicilio" class="btn btn-freslove btn-lg w-100 py-3 mt-4">
+                    <a id="btn-proceed-checkout" href="checkout.php?tipo=domicilio" class="btn btn-poststick btn-lg w-100 py-3 mt-4">
                         PROCEDER AL CHECKOUT <i class="fas fa-arrow-right ms-2"></i>
                     </a>
                 </div>

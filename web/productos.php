@@ -36,7 +36,7 @@ try {
         <div class="text-center py-5">
             <h3 class="font-heading">No se encontraron productos</h3>
             <p class="text-muted">Intenta buscar con otros términos o explora nuestro menú completo.</p>
-            <a href="productos.php" class="btn btn-freslove mt-3">VER MENÚ COMPLETO</a>
+            <a href="productos.php" class="btn btn-poststick mt-3">VER MENÚ COMPLETO</a>
         </div>
     <?php else: ?>
         <div class="row g-4">
@@ -60,10 +60,10 @@ try {
                                 </div>
                             </div>
                             <div class="product-card-actions mt-3">
-                                <a href="<?= $agotado ? '#' : 'personalizar.php?id=' . (int)$p['id'] ?>" class="btn btn-freslove-outline flex-grow-1 text-center py-2 <?= $agotado ? 'disabled' : '' ?>" aria-disabled="<?= $agotado ? 'true' : 'false' ?>">
+                                <a href="<?= $agotado ? '#' : 'personalizar.php?id=' . (int)$p['id'] ?>" class="btn btn-poststick-outline flex-grow-1 text-center py-2 <?= $agotado ? 'disabled' : '' ?>" aria-disabled="<?= $agotado ? 'true' : 'false' ?>">
                                     <i class="fas fa-magic me-1"></i> Personalizar
                                 </a>
-                                <a href="<?= $agotado ? '#' : 'personalizar.php?id=' . (int)$p['id'] ?>" class="btn btn-freslove px-3 py-2 <?= $agotado ? 'disabled' : '' ?>" aria-disabled="<?= $agotado ? 'true' : 'false' ?>" title="<?= $agotado ? 'Producto agotado' : 'Agregar al Carrito' ?>">
+                                <a href="<?= $agotado ? '#' : 'personalizar.php?id=' . (int)$p['id'] ?>" class="btn btn-poststick px-3 py-2 <?= $agotado ? 'disabled' : '' ?>" aria-disabled="<?= $agotado ? 'true' : 'false' ?>" title="<?= $agotado ? 'Producto agotado' : 'Agregar al Carrito' ?>">
                                     <i class="fas fa-cart-plus"></i>
                                 </a>
                             </div>

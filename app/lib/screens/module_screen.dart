@@ -2584,7 +2584,7 @@ class _ModuleScreenState extends State<ModuleScreen> {
                 ...rewards.whereType<Map>().map((r) => Card(
                     child: ListTile(
                         title: Text(r['tipo'] == 'gratis'
-                            ? 'Fress Mini gratis'
+                            ? 'Post Mini gratis'
                             : '${r['porcentaje']}% de descuento'),
                         subtitle: Text('Código: ${r['codigo']}'),
                         trailing: IconButton(

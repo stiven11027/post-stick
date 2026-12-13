@@ -34,11 +34,11 @@ copy .env.example .env       # Windows; en Linux/macOS: cp .env.example .env
 docker compose up --build -d
 ```
 
-La web queda en `http://localhost:8080`. El servicio `db` importa `database/freslove_pg.sql` al crear el volumen por primera vez. Para una base existente, aplica además las migraciones `migration_mejoras.sql` y `migration_ventas_locales.sql`.
+La web queda en `http://localhost:8080`. El servicio `db` importa `database/poststick_pg.sql` al crear el volumen por primera vez. Para una base existente, aplica además las migraciones `migration_mejoras.sql` y `migration_ventas_locales.sql`.
 
 Si el puerto 8080 está ocupado, inicia con `WEB_PORT=8090` y abre `http://localhost:8090`.
 
-Si se usa XAMPP, apunta el DocumentRoot a `web/`, crea la base `poststick_demo`, importa `web/database/freslove_pg.sql` y configura `web/.env` a partir de [`web/.env.example`](web/.env.example).
+Si se usa XAMPP, apunta el DocumentRoot a `web/`, crea la base `poststick_demo`, importa `web/database/poststick_pg.sql` y configura `web/.env` a partir de [`web/.env.example`](web/.env.example).
 
 ## API
 
@@ -124,4 +124,4 @@ El job k6 usa `https://post-stick-dbbq.onrender.com`; si cambia el dominio, actu
 
 ## Seguridad y datos
 
-Esta copia es independiente y no debe conectarse a la base de datos, Firebase, correo o pagos de Fress and Love. Mantén `.env`, contraseñas, tokens y credenciales OAuth fuera de Git. Los archivos de `web/storage/uploads` están ignorados por Git.
+Esta copia usa datos, correo y pagos simulados; no la conectes a servicios de producción. Mantén `.env`, contraseñas, tokens y credenciales OAuth fuera de Git. Los archivos de `web/storage/uploads` están ignorados por Git.

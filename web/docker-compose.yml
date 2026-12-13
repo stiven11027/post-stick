@@ -23,7 +23,10 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./database/freslove_pg.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./database/poststick_pg.sql:/docker-entrypoint-initdb.d/00_schema.sql:ro
+      - ./database/migration_mejoras.sql:/docker-entrypoint-initdb.d/10_migration_mejoras.sql:ro
+      - ./database/migration_ventas_locales.sql:/docker-entrypoint-initdb.d/20_migration_ventas.sql:ro
+      - ./database/migration_inventario_materias_primas.sql:/docker-entrypoint-initdb.d/30_migration_inventario.sql:ro
 
 volumes:
   postgres_data:

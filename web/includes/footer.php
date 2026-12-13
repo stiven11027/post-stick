@@ -1,5 +1,5 @@
 <!-- includes/footer.php - Global Footer -->
-<footer class="footer-freslove">
+<footer class="footer-poststick">
     <div class="container">
         <div class="row g-4">
             <div class="col-lg-4">
@@ -75,7 +75,7 @@
 
 <!-- Bootstrap 5 Bundle JS -->
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<!-- Main FRESLOVE Engine JS -->
+<!-- Main Post Stick Engine JS -->
 <script defer src="assets/js/main.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {

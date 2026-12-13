@@ -149,7 +149,7 @@ include __DIR__ . '/includes/header.php';
                         <label class="form-check-label small" for="acepta_legal">Acepto la <a href="privacidad.php" target="_blank" rel="noopener">Política de privacidad</a> y los <a href="terminos.php" target="_blank" rel="noopener">Términos y condiciones</a>.</label>
                     </div>
 
-                    <button type="submit" class="btn btn-freslove w-100 py-3 mb-3">REGISTRARME</button>
+                    <button type="submit" class="btn btn-poststick w-100 py-3 mb-3">REGISTRARME</button>
                 </form>
 
                 <div class="d-flex align-items-center my-3">

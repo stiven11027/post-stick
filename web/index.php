@@ -25,8 +25,8 @@ try {
                     Elige tu Post Stick, personalízala con tus toppings y salsas favoritas y disfruta de una experiencia cremosa e inolvidable.
                 </p>
                 <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
-                    <a href="productos.php" class="btn btn-freslove">COMPRAR AHORA</a>
-                    <a href="personalizar.php?id=1" class="btn btn-freslove-outline">PERSONALIZAR</a>
+                    <a href="productos.php" class="btn btn-poststick">COMPRAR AHORA</a>
+                    <a href="personalizar.php?id=1" class="btn btn-poststick-outline">PERSONALIZAR</a>
                 </div>
             </div>
             <div class="col-lg-6">
@@ -67,10 +67,10 @@ try {
                                 </div>
                             </div>
                             <div class="product-card-actions mt-3">
-                                <a href="personalizar.php?id=<?= $p['id'] ?>" class="btn btn-freslove-outline flex-grow-1 text-center py-2">
+                                <a href="personalizar.php?id=<?= $p['id'] ?>" class="btn btn-poststick-outline flex-grow-1 text-center py-2">
                                     <i class="fas fa-magic me-1"></i> Personalizar
                                 </a>
-                                <a href="personalizar.php?id=<?= $p['id'] ?>" class="btn btn-freslove px-3 py-2" title="Agregar al Carrito">
+                                <a href="personalizar.php?id=<?= $p['id'] ?>" class="btn btn-poststick px-3 py-2" title="Agregar al Carrito">
                                     <i class="fas fa-cart-plus"></i>
                                 </a>
                             </div>
@@ -96,7 +96,7 @@ try {
                 <div class="p-4 rounded-4 bg-light h-100 border border-light">
                     <div class="display-3 mb-3">🍓</div>
                     <h4 class="font-heading">1. Elige tu copa</h4>
-                    <p class="text-muted mb-0">Selecciona tu tamaño favorito: Fress Mini, Medium, Super, Big Love o Mango Cream.</p>
+                    <p class="text-muted mb-0">Selecciona tu tamaño favorito: Post Mini, Medium, Super, Big Post o Mango Cream.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -189,7 +189,7 @@ try {
                             <label class="form-label font-heading">Mensaje</label>
                             <textarea class="form-control rounded-3" rows="4" placeholder="¿En qué te podemos ayudar?" required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-freslove w-100">ENVIAR MENSAJE</button>
+                        <button type="submit" class="btn btn-poststick w-100">ENVIAR MENSAJE</button>
                     </form>
                 </div>
             </div>

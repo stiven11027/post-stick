@@ -1,4 +1,4 @@
--- Migración incremental de mejoras. Ejecutar después de freslove_pg.sql.
+-- Migración incremental de mejoras. Ejecutar después de poststick_pg.sql.
 BEGIN;
 
 CREATE TABLE IF NOT EXISTS api_tokens (

@@ -170,7 +170,7 @@ include __DIR__ . '/includes/header.php';
                         <input type="password" name="password" class="form-control rounded-3" placeholder="••••••••" required>
                     </div>
 
-                    <button type="submit" class="btn btn-freslove w-100 py-3 mb-3">INGRESAR</button>
+                    <button type="submit" class="btn btn-poststick w-100 py-3 mb-3">INGRESAR</button>
                 </form>
 
                 <div class="d-flex align-items-center my-3">

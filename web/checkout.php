@@ -436,7 +436,7 @@ include __DIR__ . '/includes/header.php';
                         <input class="form-check-input" type="checkbox" name="acepta_legal" value="1" id="acepta_legal" required>
                         <label class="form-check-label small" for="acepta_legal">Acepto la <a href="privacidad.php" target="_blank" rel="noopener">Política de privacidad</a> y los <a href="terminos.php" target="_blank" rel="noopener">Términos y condiciones</a>.</label>
                     </div>
-                    <button type="submit" class="btn btn-freslove btn-lg w-100 py-3 mt-2">
+                    <button type="submit" class="btn btn-poststick btn-lg w-100 py-3 mt-2">
                         CONFIRMAR PEDIDO <i class="fas fa-check-circle ms-2"></i>
                     </button>
                 </div>

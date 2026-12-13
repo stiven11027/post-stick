@@ -64,7 +64,7 @@ $missing_env = array_filter($required_env, static function ($name) {
 if ($missing_env) {
     error_log('Missing required environment variables: ' . implode(', ', $missing_env));
     http_response_code(500);
-    die('<div style="font-family:sans-serif;text-align:center;padding:50px;"><h2 style="color:#d90429;">FRESLOVE - Configuración incompleta</h2><p>El servicio no está disponible temporalmente.</p></div>');
+    die('<div style="font-family:sans-serif;text-align:center;padding:50px;"><h2 style="color:#d90429;">POST STICK - Configuración incompleta</h2><p>El servicio no está disponible temporalmente.</p></div>');
 }
 
 define('DB_HOST', getenv('DB_HOST'));
@@ -79,13 +79,13 @@ $db_sslmode = getenv('DB_SSLMODE') ?: 'prefer';
 if (!ctype_digit($db_port) || (int)$db_port < 1 || (int)$db_port > 65535) {
     error_log('DB_PORT must be a valid TCP port number.');
     http_response_code(500);
-    die('<div style="font-family:sans-serif;text-align:center;padding:50px;"><h2 style="color:#d90429;">FRESLOVE - Configuración incompleta</h2><p>El servicio no está disponible temporalmente.</p></div>');
+    die('<div style="font-family:sans-serif;text-align:center;padding:50px;"><h2 style="color:#d90429;">POST STICK - Configuración incompleta</h2><p>El servicio no está disponible temporalmente.</p></div>');
 }
 
 if (!in_array($db_sslmode, ['disable', 'allow', 'prefer', 'require', 'verify-ca', 'verify-full'], true)) {
     error_log('DB_SSLMODE is invalid.');
     http_response_code(500);
-    die('<div style="font-family:sans-serif;text-align:center;padding:50px;"><h2 style="color:#d90429;">FRESLOVE - Configuración incompleta</h2><p>El servicio no está disponible temporalmente.</p></div>');
+    die('<div style="font-family:sans-serif;text-align:center;padding:50px;"><h2 style="color:#d90429;">POST STICK - Configuración incompleta</h2><p>El servicio no está disponible temporalmente.</p></div>');
 }
 
 define('DB_PORT', (int)$db_port);
@@ -171,7 +171,7 @@ try {
     error_log("DB Connection Error: " . $e->getMessage());
     http_response_code(500);
     die("<div style='font-family:sans-serif; text-align:center; padding:50px;'>
-            <h2 style='color:#d90429;'>🍓 FRESLOVE - Servicio No Disponible</h2>
+            <h2 style='color:#d90429;'>🍓 POST STICK - Servicio No Disponible</h2>
             <p>El servicio no está disponible temporalmente por mantenimiento o conexión.</p>
          </div>");
 }

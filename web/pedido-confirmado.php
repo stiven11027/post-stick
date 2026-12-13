@@ -220,7 +220,7 @@ include __DIR__ . '/includes/header.php';
             <button type="button" onclick="descargarFacturaConfirmadaPDF();" class="btn btn-outline-danger font-heading rounded-pill px-4 shadow-sm">
                 <i class="fas fa-download me-2"></i> DESCARGAR FACTURA.PDF
             </button>
-            <a href="index.php" class="btn btn-freslove rounded-pill px-4">
+            <a href="index.php" class="btn btn-poststick rounded-pill px-4">
                 <i class="fas fa-home me-2"></i> VOLVER AL INICIO
             </a>
         </div>

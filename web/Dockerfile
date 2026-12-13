@@ -33,8 +33,8 @@ RUN printf '%s\n' \
     '    Require all denied' \
     '</FilesMatch>' \
     'Options -Indexes' \
-    > /etc/apache2/conf-available/fressandlove-security.conf \
-    && a2enconf fressandlove-security
+    > /etc/apache2/conf-available/poststick-security.conf \
+    && a2enconf poststick-security
 
 WORKDIR /var/www/html
 

@@ -1,5 +1,5 @@
 -- Inventario de materias primas, recetas y alertas por sucursal.
--- Ejecutar después de freslove_pg.sql y migration_mejoras.sql.
+-- Ejecutar después de poststick_pg.sql y migration_mejoras.sql.
 BEGIN;
 
 CREATE TABLE IF NOT EXISTS materias_primas (

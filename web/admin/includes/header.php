@@ -52,7 +52,7 @@ if (isset($permission_map[$current_page]) && !tiene_permiso($permission_map[$cur
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- FontAwesome 6 Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <!-- Custom FRESLOVE Styles -->
+    <!-- Custom Post Stick Styles -->
     <link href="../assets/css/style.css" rel="stylesheet">
     <style>
         :root {

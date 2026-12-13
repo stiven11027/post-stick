@@ -17,7 +17,7 @@ function registrar_venta_pos(PDO $pdo, $lines, int $selected_branch, int $mesa_i
         if (count($matches) > 1) throw new RuntimeException('Hay varios clientes con ese nombre. Busca por el código de tarjeta.');
         $tarjeta = $matches[0] ?? null;
         if (!$tarjeta) throw new RuntimeException('No se encontró una tarjeta activa por ese nombre o código.');
-        if ((int)$tarjeta['sellos'] >= 10) throw new RuntimeException('La tarjeta tiene 10 sellos y requiere redimir la Fress Mini.');
+        if ((int)$tarjeta['sellos'] >= 10) throw new RuntimeException('La tarjeta tiene 10 sellos y requiere redimir la Post Mini.');
     }
     if ($mesa_id > 0) {
         $mesa_stmt = $pdo->prepare('SELECT id FROM mesas WHERE id = ? AND sucursal_id = ? AND activo = 1 FOR UPDATE');
@@ -90,7 +90,7 @@ function registrar_venta_pos(PDO $pdo, $lines, int $selected_branch, int $mesa_i
     $entregaInmediata = $modo_local === 'venta_rapida' && $mesa_id <= 0;
     $estado = $entregaInmediata ? 'Entregado' : 'Confirmado';
     $insert = $pdo->prepare("INSERT INTO pedidos (numero_pedido, usuario_id, sucursal_id, nombre_cliente, email_cliente, telefono_cliente, tipo_entrega, notas, subtotal, costo_envio, total, metodo_pago, estado, mesa_id, tarjeta_fidelidad_id, cliente_anonimo, modo_local, pago_confirmado, pago_confirmado_por, pago_confirmado_en) VALUES (?, ?, ?, ?, ?, ?, 'recogida', ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL) RETURNING id");
-    $insert->execute([$number, $tarjeta['usuario_id'] ?? null, $selected_branch, $nombre ?: 'Venta local', $tarjeta ? 'cliente@freslove.local' : 'anonimo@posstic.local', $telefono ?: 'N/A', $modo_local === 'para_llevar' ? 'Pedido local para llevar' : ($mesa_id > 0 ? 'Pedido local en mesa' : 'Venta de mostrador local'), $subtotal, $subtotal, $metodo, $estado, $mesa_id ?: null, $tarjeta['id'] ?? null, $tarjeta ? 0 : 1, $modo_local, $entregaInmediata ? 1 : 0, $entregaInmediata ? $actorId : null]);
+    $insert->execute([$number, $tarjeta['usuario_id'] ?? null, $selected_branch, $nombre ?: 'Venta local', $tarjeta ? 'cliente@poststick.local' : 'anonimo@posstic.local', $telefono ?: 'N/A', $modo_local === 'para_llevar' ? 'Pedido local para llevar' : ($mesa_id > 0 ? 'Pedido local en mesa' : 'Venta de mostrador local'), $subtotal, $subtotal, $metodo, $estado, $mesa_id ?: null, $tarjeta['id'] ?? null, $tarjeta ? 0 : 1, $modo_local, $entregaInmediata ? 1 : 0, $entregaInmediata ? $actorId : null]);
     $pedido_id = (int)$insert->fetchColumn();
     $history = $pdo->prepare('INSERT INTO pedido_historial (pedido_id, estado_anterior, estado_nuevo, motivo, usuario_id) VALUES (?, NULL, ?, ?, ?)');
     $history->execute([$pedido_id, $estado, $entregaInmediata ? 'Venta de mostrador registrada y entregada' : ($mesa_id > 0 ? 'Pedido de mesa tomado; pago pendiente' : 'Pedido local para llevar registrado y pago pendiente'), $actorId]);

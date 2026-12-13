@@ -304,7 +304,7 @@ include __DIR__ . '/includes/header.php';
                     </div>
 
                     <?php if ($agotado): ?><div class="alert alert-secondary rounded-3 mt-3">Este producto está agotado.</div><?php endif; ?>
-                    <button type="submit" class="btn btn-freslove btn-lg w-100 py-3 mt-3" <?= $agotado ? 'disabled aria-disabled="true"' : '' ?>>
+                    <button type="submit" class="btn btn-poststick btn-lg w-100 py-3 mt-3" <?= $agotado ? 'disabled aria-disabled="true"' : '' ?>>
                         <i class="fas fa-shopping-cart me-2"></i> <?= $agotado ? 'AGOTADO' : 'AGREGAR AL CARRITO' ?>
                     </button>
                 </form>
