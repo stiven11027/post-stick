@@ -423,38 +423,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                             'Descubre\nofertas'),
                                       ]),
                                       const SizedBox(height: 13),
-                                      ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(22),
-                                          child: SizedBox(
-                                              height:
-                                                  constraints.maxHeight * .20,
-                                              child: Stack(
-                                                  fit: StackFit.expand,
-                                                  children: [
-                                                    Image.asset(
-                                                        'assets/images/hero_fresas_crema.jpg',
-                                                        fit: BoxFit.cover),
-                                                    const Positioned(
-                                                        left: 14,
-                                                        bottom: 12,
-                                                        child: Text(
-                                                            'Un antojo hecho con amor',
-                                                            style: TextStyle(
-                                                                color: Colors
-                                                                    .white,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w800,
-                                                                fontSize: 16,
-                                                                shadows: [
-                                                                  Shadow(
-                                                                      color: Colors
-                                                                          .black54,
-                                                                      blurRadius:
-                                                                          5)
-                                                                ])))
-                                                  ]))),
                                     ],
                                   ]))),
                     ))),

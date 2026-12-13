@@ -247,7 +247,7 @@ class _OrderScreenState extends State<OrderScreen> {
   String imageUrl(dynamic value) {
     final image = '${value ?? ''}'.trim();
     if (image.isEmpty)
-      return 'http://localhost/post-stick/assets/img/hero_fresas_crema.jpg';
+      return 'http://localhost/post-stick/assets/img/post_mini.png';
     return image.startsWith('http')
         ? image
         : 'http://localhost/post-stick/${image.startsWith('/') ? image.substring(1) : image}';

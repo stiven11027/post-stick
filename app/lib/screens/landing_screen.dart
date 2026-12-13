@@ -182,38 +182,14 @@ class _Hero extends StatelessWidget {
       ),
     );
 
-    final image = ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Image.asset('assets/images/hero_fresas_crema.jpg', fit: BoxFit.cover),
-          Align(
-            alignment: Alignment.bottomLeft,
-            child: Container(
-              margin: const EdgeInsets.all(16),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.92),
-                  borderRadius: BorderRadius.circular(12)),
-              child: const Text('Copa de fresas con crema',
-                  style: TextStyle(
-                      color: _LandingScreenState.ink,
-                      fontWeight: FontWeight.w500)),
-            ),
-          ),
-        ],
-      ),
-    );
-
     return Padding(
       padding: EdgeInsets.fromLTRB(wide ? 40 : 16, 8, wide ? 40 : 16, 52),
-      child: wide
-          ? Row(children: [
-              Expanded(flex: 5, child: copy),
-              Expanded(flex: 6, child: SizedBox(height: 420, child: image))
-            ])
-          : Column(children: [copy, SizedBox(height: 300, child: image)]),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: copy,
+        ),
+      ),
     );
   }
 }

@@ -36,7 +36,7 @@ void main() {
         {'ok': true, 'imagen': 'https://example.com/product.jpg'});
     final api = ApiService.forTesting(client: client);
 
-    final result = await api.uploadImage('assets/images/hero_fresas_crema.jpg');
+    final result = await api.uploadImage('assets/images/app_icon_source.ico');
 
     expect(result['imagen'], 'https://example.com/product.jpg');
     expect(client.lastRequest, isA<http.MultipartRequest>());
@@ -49,7 +49,7 @@ void main() {
     final api = ApiService.forTesting(client: client);
 
     expect(
-      () => api.uploadImage('assets/images/hero_fresas_crema.jpg'),
+      () => api.uploadImage('assets/images/app_icon_source.ico'),
       throwsA(isA<Exception>()),
     );
   });

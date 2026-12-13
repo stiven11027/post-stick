@@ -19,5 +19,6 @@ void main() {
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.byType(LandingScreen), findsOneWidget);
+    expect(find.byType(Image), findsNothing);
   });
 }

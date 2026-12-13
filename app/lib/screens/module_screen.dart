@@ -44,7 +44,7 @@ class _ModuleScreenState extends State<ModuleScreen> {
   String imageUrl(dynamic value) {
     final image = '${value ?? ''}'.trim();
     if (image.isEmpty)
-      return 'http://localhost/post-stick/assets/img/hero_fresas_crema.jpg';
+      return 'http://localhost/post-stick/assets/img/post_mini.png';
     if (image.startsWith('http://') || image.startsWith('https://'))
       return image;
     return 'http://localhost/post-stick/${image.startsWith('/') ? image.substring(1) : image}';
