@@ -85,7 +85,7 @@ try {
     }
     $subtotal=array_sum(array_map(static fn($item)=>(float)$item['subtotal'],$items));
     $shipping=$delivery==='domicilio'?(float)get_config('costo_envio',5000):0.0;
-    $number='FL-'.date('Ymd').'-'.strtoupper(bin2hex(random_bytes(4)));
+    $number='PS-'.date('Ymd').'-'.strtoupper(bin2hex(random_bytes(4)));
     $orderBranch = $delivery === 'recogida' ? ($pickupBranch ?? 0) : 1;
     if ($orderBranch < 1) throw new RuntimeException('El punto de recogida no pertenece a una sucursal activa.');
     $insert=$pdo->prepare("INSERT INTO pedidos(numero_pedido,usuario_id,sucursal_id,nombre_cliente,email_cliente,telefono_cliente,tipo_entrega,punto_recogida_id,fecha_recogida,hora_recogida,direccion_entrega,notas,subtotal,costo_envio,total,metodo_pago,estado) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'Pendiente') RETURNING id");

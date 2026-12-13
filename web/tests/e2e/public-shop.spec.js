@@ -47,3 +47,13 @@ test('la demo no contiene referencias heredadas ni imágenes rotas', async ({ pa
   await expect(page.locator('form')).toHaveCount(0);
   await expect(page.locator('body')).not.toContainText(/Fress|Love/i);
 });
+
+test('el cliente demo puede iniciar sesión', async ({ page }) => {
+  await page.goto('/login.php');
+  await page.locator('input[name="email"]').fill('demo@poststick.local');
+  await page.locator('input[name="password"]').fill('demo1234');
+  await page.getByRole('button', { name: 'INGRESAR' }).click();
+
+  await expect(page).toHaveURL(/index\.php/);
+  await expect(page.getByText('Productos demo')).toBeVisible();
+});

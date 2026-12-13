@@ -44,7 +44,7 @@ function demo_price(float|string $price): string {
 <body>
     <header>
         <div class="brand">Post Stick</div>
-        <nav aria-label="Navegación demo"><span>Inicio</span><span>Productos</span><span>Carrito demo</span></nav>
+        <nav aria-label="Navegación demo"><a href="index.php">Inicio</a><a href="productos.php">Productos</a><a href="carrito.php">Carrito</a><a href="login.php">Iniciar sesión</a></nav>
     </header>
     <main>
         <section class="hero">
@@ -66,7 +66,7 @@ function demo_price(float|string $price): string {
                             <h3><?= htmlspecialchars($producto['nombre']) ?></h3>
                             <span class="muted"><?= htmlspecialchars($producto['tamano']) ?></span>
                             <p><?= htmlspecialchars($producto['descripcion']) ?></p>
-                            <div class="card-footer"><span class="price"><?= demo_price($producto['precio_base']) ?></span><a class="button" href="#demo">Ver demo</a></div>
+                            <div class="card-footer"><span class="price"><?= demo_price($producto['precio_base']) ?></span><a class="button" href="personalizar.php?id=<?= (int)$producto['id'] ?>">Comprar</a></div>
                         </div>
                     </article>
                 <?php endforeach; ?>

@@ -1,5 +1,5 @@
 -- Datos ficticios mínimos para mostrar una tienda virtual de demostración.
--- No crea usuarios, tokens, pedidos ni datos personales.
+-- Crea solo cuentas ficticias de demostración; no contiene datos personales reales.
 DO $$
 DECLARE
     tabla record;
@@ -12,6 +12,16 @@ BEGIN
         EXECUTE format('TRUNCATE TABLE public.%I RESTART IDENTITY CASCADE', tabla.tablename);
     END LOOP;
 END $$;
+
+INSERT INTO roles (id, nombre, tipo, puede_gestionar_roles, puede_ver_panel_master)
+VALUES
+    (1, 'Administrador demo', 'master', 1, 1),
+    (2, 'Cliente demo', 'cliente', 0, 0);
+
+INSERT INTO usuarios (id, rol_id, nombre, email, password, telefono, direccion, debe_cambiar_password)
+VALUES
+    (1, 1, 'Administrador demo', 'admin@poststick.local', '$2y$12$EucCU6AJ0zXn3811Ey76oOJNBNaVXAxdQCkF.O3JyDRsBpa5GGNUa', '', 'Demo', 0),
+    (2, 2, 'Cliente demo', 'demo@poststick.local', '$2y$12$EucCU6AJ0zXn3811Ey76oOJNBNaVXAxdQCkF.O3JyDRsBpa5GGNUa', '', 'Demo', 0);
 
 INSERT INTO sucursales (id, nombre, direccion, telefono)
 VALUES (1, 'Punto demo', 'Ubicación de muestra', '0000000000');
@@ -33,5 +43,7 @@ INSERT INTO inventario_sucursal (producto_id, sucursal_id, stock_actual, stock_m
 SELECT id, 1, stock_actual, stock_minimo FROM productos;
 
 SELECT setval('sucursales_id_seq', 1);
+SELECT setval('roles_id_seq', 2);
+SELECT setval('usuarios_id_seq', 2);
 SELECT setval('categorias_id_seq', 1);
 SELECT setval('productos_id_seq', 3);

@@ -8,7 +8,8 @@ Este repositorio muestra una tienda virtual de demostración con PHP/PostgreSQL 
 - Catálogo de tres productos ficticios: Demo Mini, Demo Clásico y Demo Especial.
 - Imágenes locales de muestra y precios ilustrativos.
 - API de catálogo conectada a la base demo.
-- Base de datos sin usuarios, tokens ni pedidos.
+- Inicio de sesión demo para cliente y administrador.
+- Carrito, compra y CRUD de productos funcionando con datos de prueba.
 - Pruebas API, E2E, Flutter y k6.
 
 No se usan marcas heredadas ni contenido real.
@@ -38,7 +39,14 @@ curl http://localhost:8080/api/health.php
 curl http://localhost:8080/api/productos.php
 ```
 
-La salud incluye `demo_activa: true`. El catálogo devuelve tres productos con nombre `Demo ...`. No hay usuarios ni tokens de demo.
+La salud incluye `demo_activa: true`. El catálogo devuelve tres productos con nombre `Demo ...`.
+
+Credenciales ficticias para probar la demo:
+
+- Cliente: `demo@poststick.local` / `demo1234`
+- Administrador: `admin@poststick.local` / `demo1234`
+
+La base no contiene datos personales reales. Los tokens y pedidos se crean solo durante la prueba.
 
 ## Ejecutar la app Flutter
 
