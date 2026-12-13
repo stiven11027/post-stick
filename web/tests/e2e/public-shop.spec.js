@@ -51,9 +51,9 @@ test('la portada no muestra imágenes rotas ni referencias heredadas', async ({ 
 
   const audit = await page.locator('img').evaluateAll((images) => ({
     broken: images.filter((image) => !image.complete || image.naturalWidth === 0).length,
-    wrongHost: images.filter((image) => image.src.includes(':8080/')).length,
+    wrongOrigin: images.filter((image) => new URL(image.src).origin !== window.location.origin).length,
   }));
   expect(audit.broken).toBe(0);
-  expect(audit.wrongHost).toBe(0);
+  expect(audit.wrongOrigin).toBe(0);
   await expect(page.locator('body')).not.toContainText(/Fress|Love/i);
 });
